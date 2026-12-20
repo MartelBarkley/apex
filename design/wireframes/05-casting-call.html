@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX Wireframes · Casting Call</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+/* APEX wireframe kit, v5 (v3 base, v4 themes, v5 review fixes): premium, App Store feel.
+   Placeholder tokens until APEX supplies brand colors and fonts. Not the design system; that comes in step 3.
+
+   Two voices:
+   - Interface speaks Apple: bold grotesk titles (iOS large-title scale), capsule buttons, segmented controls,
+     grouped rounded lists, frosted bars, shelves with "See all", App Store info strips and app-style rows.
+   - Content speaks magazine: the editorial serif is used only for things people made or published
+     (post titles, story cards, event titles, the name on a book's cover) and the numbered captions.
+
+   Corner rules (one documented system, continuous-corner feel):
+     story cards and heroes in cards 22px · media tiles, grouped lists, inputs, sheets 14px
+     thumbnails 10px · brand logos squircle (22%) · buttons, chips, segmented controls capsule
+     avatars circle · full-bleed media 0
+   Uppercase tracked text only for: credit roles, numbered editorial captions, info-strip keys. */
+:root { --board: #050506; }
+:root, .dark {
+  --ink: #0A0A0B;        /* app background */
+  --surface: #1C1C1E;    /* grouped cells, cards, sheets */
+  --raised: #2C2C2E;     /* capsule fill, inputs, selected segment */
+  --line: rgba(84, 84, 88, .6); /* separators */
+  --ph: #161618;
+  --text: #F5F5F7;       /* 18.2:1 on bg */
+  --stone: #B4B4BB;      /* secondary */
+  --ash: #98989F;        /* tertiary, 5.9:1 on surface */
+  --accent: #6E8BFF;     /* cobalt tint: 6.4:1 on bg, 4.5:1 as text on capsule fill, ink label on it 6.4:1 */
+  --alert: #FF6B5E;
+  --note: #FF66C4;       /* wireframe annotation only */
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  --r-card: 22px; --r-tile: 14px; --r-thumb: 10px;
+  --material: rgba(22, 22, 24, .72);
+  --on-accent: #0A0A0B;
+  --av1: #3a3a3e; --av2: #1f1f22;
+  --sheet: #1C1C1E; --grabber: #48484A; --rail: #0F0F11;
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -18px rgba(0,0,0,.8);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--board); color: var(--text); font: 400 15px/1.4 var(--sans); -webkit-font-smoothing: antialiased; letter-spacing: -.005em; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Board ---------- */
+.page { max-width: 1400px; margin: 0 auto; padding: 0 16px 96px; }
+@media (min-width: 720px) { .page { padding: 0 48px 128px; } }
+.boardbar { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.boardbar .crumb { font: 500 13px/16px var(--sans); color: var(--ash); }
+.boardbar .crumb b { color: var(--text); font-weight: 600; }
+.boardbar nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.boardbar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--surface); border-radius: 999px; font: 600 13px/1 var(--sans); color: var(--text); }
+.boardbar nav a:hover { background: var(--raised); }
+.intro { padding: 56px 0 40px; display: grid; gap: 16px; max-width: 760px; }
+.intro h1 { font: 700 clamp(40px, 6vw, 64px)/1 var(--sans); letter-spacing: -.035em; }
+.intro p { color: var(--stone); max-width: 65ch; font-size: 16px; }
+.sect { padding: 56px 0; border-top: 1px solid var(--line); }
+.sect > h2 { font: 700 24px/28px var(--sans); letter-spacing: -.02em; color: var(--text); }
+.sect > p.lead { margin-top: 8px; color: var(--stone); max-width: 70ch; }
+.frames { display: flex; flex-wrap: wrap; gap: 64px 40px; margin-top: 40px; align-items: flex-start; padding-left: 10px; }
+figure.f { width: 360px; max-width: 100%; }
+figure.f.wide { width: 100%; }
+figcaption { margin-top: 24px; }
+figcaption .tag { font: 500 12px/16px var(--sans); color: var(--ash); }
+figcaption h3 { font: 600 15px/20px var(--sans); color: var(--text); margin-top: 2px; }
+ol.notes { list-style: none; margin-top: 10px; display: grid; gap: 8px; counter-reset: n; }
+ol.notes li { counter-increment: n; position: relative; padding-left: 30px; color: var(--stone); font-size: 13px; line-height: 1.45; }
+ol.notes li::before { content: counter(n); position: absolute; left: 0; top: 1px; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--note); color: var(--ink); font: 700 10px/1 var(--sans); }
+ol.notes li b { color: var(--text); font-weight: 600; }
+figure.wide ol.notes { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 32px; }
+.m { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--note); color: var(--ink); font: 700 10px/1 var(--sans); flex: none; vertical-align: middle; box-shadow: 0 0 0 2px var(--ink); z-index: 9; letter-spacing: 0; text-transform: none; }
+.m.abs { position: absolute; }
+
+/* ---------- iPhone frame ---------- */
+.phone { position: relative; width: 360px; max-width: 100%; height: 760px; background: var(--ink); border-radius: 48px; overflow: hidden; display: flex; flex-direction: column; isolation: isolate;
+  box-shadow: 0 0 0 1px #3a3a3e, 0 0 0 9px #121214, 0 0 0 10px #2c2c30, 0 60px 100px -40px rgba(0,0,0,.9); }
+.phone.tall { height: auto; min-height: 760px; }
+.island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 104px; height: 30px; border-radius: 20px; background: #000; z-index: 20; }
+.status { height: 50px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 4px 30px 0 34px; font: 600 15px/1 var(--sans); color: var(--text); position: relative; z-index: 6; }
+.status .sys { display: flex; gap: 5px; align-items: center; }
+.status .sys i.ph, .status .sys i.ph-fill { font-size: 16px; }
+.top { height: 48px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 20px; position: relative; z-index: 6; }
+.top.c { padding: 0 4px; }
+.top .ttl { font: 600 17px/1 var(--sans); letter-spacing: -.01em; }
+.top.lt { height: auto; padding: 4px 12px 8px 20px; align-items: flex-end; }
+.top.lt .ttl { font: 700 34px/1.1 var(--sans); letter-spacing: -.03em; }
+.wm { font: 600 21px/1 var(--serif); letter-spacing: .34em; }
+.icons { display: flex; align-items: center; }
+.ib { width: 44px; height: 44px; display: inline-grid; place-items: center; position: relative; flex: none; color: var(--text); }
+.ib .pip { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--ink); }
+.body { flex: 1; overflow: hidden; position: relative; min-height: 0; }
+.tall .body { overflow: visible; }
+.tabs { flex: none; height: 84px; padding: 8px 6px 28px; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--material); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border-top: .5px solid var(--line); position: relative; z-index: 6; margin-top: -1px; }
+.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: 500 10px/12px var(--sans); color: var(--ash); letter-spacing: .01em; }
+.tabs a i.ph, .tabs a i.ph-fill { font-size: 25px; }
+.tabs a.on { color: var(--text); }
+.home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 128px; height: 5px; border-radius: 3px; background: var(--text); z-index: 7; }
+
+/* ---------- Desktop frame ---------- */
+.scrollx { overflow-x: auto; max-width: 100%; padding: 4px 4px 24px; }
+.desk { width: 1280px; height: 800px; background: var(--ink); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 240px 1fr; position: relative; isolation: isolate; box-shadow: 0 0 0 1px #2c2c30, 0 50px 100px -40px rgba(0,0,0,.9); }
+.desk.tall { height: auto; min-height: 800px; }
+.desk.bare { grid-template-columns: 1fr; }
+.rail { padding: 28px 14px; display: flex; flex-direction: column; gap: 2px; background: var(--rail); border-right: .5px solid var(--line); }
+.rail .wm { padding: 4px 12px 36px; font-size: 22px; }
+.rail a { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: var(--stone); font: 500 15px/1 var(--sans); }
+.rail a.on { color: var(--text); background: var(--surface); font-weight: 600; }
+.rail .me { margin-top: auto; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface); }
+.dm { display: flex; flex-direction: column; min-width: 0; overflow: hidden; position: relative; }
+.tall .dm { overflow: visible; }
+.dtop { height: 68px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 24px 0 40px; border-bottom: .5px solid var(--line); background: var(--material); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+.dbody { flex: 1; overflow: hidden; position: relative; min-height: 0; }
+.tall .dbody { overflow: visible; }
+
+/* ---------- Icons (Phosphor) ---------- */
+i.ph, i.ph-fill { font-size: 22px; line-height: 1; display: inline-block; flex: none; }
+i.ph.s, i.ph-fill.s { font-size: 16px; }
+i.ph.l, i.ph-fill.l { font-size: 28px; }
+i.ph.xl, i.ph-fill.xl { font-size: 44px; }
+
+/* ---------- Imagery: tonal placeholders that read like dark editorial photographs ---------- */
+.img { position: relative; background-color: var(--ph); border-radius: var(--r-tile); overflow: hidden;
+  background-image: var(--tone, radial-gradient(60% 70% at 55% 42%, rgba(120,110,104,.42), transparent 70%)), linear-gradient(180deg, #1d1d20, #0e0e10); }
+.img.t0 { --tone: radial-gradient(34% 58% at 52% 46%, rgba(214,190,168,.55), transparent 72%), radial-gradient(90% 60% at 15% 0%, rgba(160,120,90,.25), transparent 60%); }
+.img.t1 { --tone: radial-gradient(40% 62% at 46% 50%, rgba(170,180,200,.45), transparent 70%), radial-gradient(80% 50% at 90% 10%, rgba(90,110,150,.3), transparent 60%); }
+.img.t2 { --tone: radial-gradient(36% 60% at 58% 44%, rgba(240,232,220,.5), transparent 70%), radial-gradient(70% 50% at 0% 100%, rgba(60,60,64,.6), transparent 60%); }
+.img.t3 { --tone: radial-gradient(38% 56% at 50% 48%, rgba(180,70,60,.5), transparent 72%), radial-gradient(90% 60% at 100% 0%, rgba(90,40,40,.35), transparent 60%); }
+.img.t4 { --tone: radial-gradient(42% 60% at 44% 46%, rgba(140,150,110,.45), transparent 70%), radial-gradient(80% 60% at 100% 100%, rgba(60,70,50,.4), transparent 60%); }
+.img.t5 { --tone: radial-gradient(30% 56% at 54% 44%, rgba(200,160,130,.5), transparent 70%), radial-gradient(100% 70% at 0% 0%, rgba(40,40,60,.5), transparent 60%); }
+.img.t6 { --tone: radial-gradient(46% 64% at 50% 40%, rgba(110,139,255,.28), transparent 70%), radial-gradient(60% 50% at 50% 100%, rgba(30,30,40,.6), transparent 60%); }
+.img.t7 { --tone: radial-gradient(34% 60% at 50% 46%, rgba(225,215,200,.4), transparent 70%), radial-gradient(100% 60% at 50% 0%, rgba(120,100,80,.25), transparent 60%); }
+.img.fill, .img.bleed { border-radius: 0; }
+.img.fill { position: absolute; inset: 0; }
+.sk { background: var(--surface); border-radius: var(--r-tile); }
+.r45 { aspect-ratio: 4 / 5; } .r34 { aspect-ratio: 3 / 4; } .r11 { aspect-ratio: 1; } .r23 { aspect-ratio: 2 / 3; }
+.r169 { aspect-ratio: 16 / 9; } .r916 { aspect-ratio: 9 / 16; } .r32 { aspect-ratio: 3 / 2; } .r21 { aspect-ratio: 2 / 1; }
+.masonry .img, .grid2 > .img, .grid3 > .img { border-radius: var(--r-thumb); }
+.ov { position: absolute; z-index: 2; }
+.tl { top: 12px; left: 12px; } .tr { top: 12px; right: 12px; } .bl { bottom: 12px; left: 12px; } .br { bottom: 12px; right: 12px; }
+.shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,10,11,0) 40%, rgba(10,10,11,.88) 92%); }
+.shade.top { background: linear-gradient(180deg, rgba(10,10,11,.6) 0%, rgba(10,10,11,0) 22%, rgba(10,10,11,0) 48%, rgba(10,10,11,.92) 94%); }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(30,30,32,.6); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font: 600 12px/1 var(--sans); color: var(--text); }
+
+/* Feed post media: inset rounded card */
+.phone .post > .img, .phone .post > .rel > .img, .phone .post > .rel > .grid2 { margin: 0 12px; border-radius: 18px; overflow: hidden; }
+.phone .post > .rel > .grid2 > .img { border-radius: 0; }
+
+/* ---------- Type ---------- */
+.cap { font: 500 13px/18px var(--sans); color: var(--stone); }
+.cap.b { font: 700 20px/24px var(--sans); letter-spacing: -.02em; color: var(--text); }
+.cap.a { color: var(--ash); } .cap.r { color: var(--alert); }
+.cap.ed, .credline .k, .cr > .cap, .strip .k { font: 600 11px/14px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.cap.ed { color: var(--stone); }
+.serif { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.04; }
+.s64 { font-size: 64px; } .s56 { font-size: 56px; } .s48 { font-size: 48px; } .s40 { font-size: 40px; } .s32 { font-size: 32px; } .s28 { font-size: 28px; } .s24 { font-size: 24px; } .s20 { font-size: 20px; }
+/* Interface titles (iOS scale) */
+.lt { font: 700 34px/1.1 var(--sans); letter-spacing: -.03em; }
+.t1 { font: 700 28px/1.15 var(--sans); letter-spacing: -.025em; }
+.t2 { font: 700 22px/1.2 var(--sans); letter-spacing: -.02em; }
+.hl { font: 600 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.t20 { font-size: 20px; } .t17 { font-size: 17px; } .t16 { font-size: 16px; } .t15 { font-size: 15px; } .t14 { font-size: 14px; } .t13 { font-size: 13px; } .t12 { font-size: 12px; } .t11 { font-size: 11px; }
+.w5 { font-weight: 500; } .w6 { font-weight: 600; } .w7 { font-weight: 700; }
+.muted { color: var(--stone); } .faint { color: var(--ash); } .gold, .acct, .tint { color: var(--accent); } .alert { color: var(--alert); } .bone { color: var(--text); }
+.it { font-style: italic; }
+.center { text-align: center; }
+.u { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ash); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- Layout utilities ---------- */
+.row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.row.top-a { align-items: flex-start; }
+.between { justify-content: space-between; }
+.stack { display: flex; flex-direction: column; min-width: 0; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.g2 { gap: 2px; } .g4 { gap: 4px; } .g6 { gap: 6px; } .g8 { gap: 8px; } .g12 { gap: 12px; } .g16 { gap: 16px; } .g24 { gap: 24px; } .g32 { gap: 32px; } .g48 { gap: 48px; }
+.p8 { padding: 8px; } .p12 { padding: 12px; } .p16 { padding: 16px; } .p24 { padding: 24px; } .p32 { padding: 32px; } .p40 { padding: 40px; }
+.px16 { padding-left: 20px; padding-right: 20px; } .px24 { padding-left: 24px; padding-right: 24px; } .px40 { padding-left: 40px; padding-right: 40px; }
+.py8 { padding-top: 8px; padding-bottom: 8px; } .py12 { padding-top: 12px; padding-bottom: 12px; } .py16 { padding-top: 16px; padding-bottom: 16px; } .py24 { padding-top: 24px; padding-bottom: 24px; } .py32 { padding-top: 32px; padding-bottom: 32px; }
+.mt4 { margin-top: 4px; } .mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; } .mt16 { margin-top: 16px; } .mt24 { margin-top: 24px; } .mt32 { margin-top: 32px; } .mt48 { margin-top: 48px; } .mta { margin-top: auto; }
+.bt { border-top: .5px solid var(--line); } .bb { border-bottom: .5px solid var(--line); } .bl1 { border-left: .5px solid var(--line); } .br1 { border-right: .5px solid var(--line); }
+.box { border: 1.5px solid transparent; border-radius: var(--r-tile); background: var(--surface); }
+.surf { background: var(--surface); } .raised { background: var(--raised); }
+.card { background: var(--surface); border-radius: var(--r-tile); overflow: hidden; }
+.ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hr { height: .5px; background: var(--line); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; } .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); } .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); } .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); }
+.abs { position: absolute; } .rel { position: relative; }
+.dim { opacity: .45; }
+
+/* ---------- Components ---------- */
+.ln { height: 9px; border-radius: 5px; background: var(--surface); }
+.av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(160deg, var(--av1), var(--av2)); flex: none; }
+.av.s { width: 26px; height: 26px; } .av.m40 { width: 44px; height: 44px; } .av.l { width: 60px; height: 60px; } .av.xl { width: 96px; height: 96px; }
+.av.sq { border-radius: 22%; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+.dot.w { background: var(--accent); }
+.vf { display: inline-flex; vertical-align: -2px; color: var(--accent); }
+.vf i.ph-fill { font-size: 15px; }
+
+/* Buttons: capsules. Default = grey fill. .pri = white. .acc = accent (the conversion action). .get = App Store style. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--raised); font: 600 15px/1 var(--sans); color: var(--text); white-space: nowrap; letter-spacing: -.01em; }
+.btn.pri { background: var(--text); color: var(--ink); }
+.btn.acc { background: var(--accent); color: var(--on-accent); }
+.btn.ghost { background: transparent; padding: 0 12px; color: var(--accent); }
+.btn.get { min-height: 30px; padding: 0 16px; font: 700 14px/1 var(--sans); color: var(--accent); background: var(--raised); }
+.btn.full { width: 100%; }
+.btn.lg { min-height: 52px; font-size: 17px; }
+.btn.dis { opacity: .35; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--surface); font: 500 14px/1 var(--sans); color: var(--text); white-space: nowrap; flex: none; }
+.chip.on { background: var(--text); color: var(--ink); }
+.chip.sm { height: 30px; padding: 0 12px; font-size: 13px; }
+.chips { display: flex; gap: 8px; overflow: hidden; }
+.tagline { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--raised); font: 600 12px/1 var(--sans); color: var(--stone); white-space: nowrap; }
+.tagline.on { background: var(--text); color: var(--ink); }
+.tagline.g { background: rgba(110,139,255,.16); color: var(--accent); }
+
+.inp { min-height: 50px; border: 1.5px solid transparent; border-radius: 12px; padding: 0 14px; display: flex; align-items: center; gap: 10px; color: var(--ash); font-size: 17px; background: var(--surface); }
+.inp.focus { border-color: var(--accent); color: var(--text); }
+.inp.err { border-color: var(--alert); color: var(--text); }
+.lbl { font: 500 13px/16px var(--sans); color: var(--stone); margin-bottom: 8px; display: block; padding-left: 4px; }
+.toggle { width: 51px; height: 31px; border-radius: 16px; background: var(--raised); position: relative; flex: none; }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.toggle.on { background: var(--accent); }
+.toggle.on::after { left: 22px; }
+.check { width: 24px; height: 24px; border: 1.5px solid var(--ash); border-radius: 50%; display: inline-grid; place-items: center; flex: none; }
+.check.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.check.on i.ph { font-size: 14px; font-weight: 700; }
+.radio { width: 24px; height: 24px; border: 1.5px solid var(--ash); border-radius: 50%; flex: none; position: relative; }
+.radio.on { border-color: var(--accent); background: var(--accent); }
+.radio.on::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--on-accent); }
+
+/* Segmented control (iOS) */
+.seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 6px 20px 10px; padding: 2px; background: var(--surface); border-radius: 10px; flex: none; }
+.seg a { height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font: 600 13px/1 var(--sans); color: var(--stone); white-space: nowrap; }
+.seg a.on { background: var(--raised); color: var(--text); box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+.seg a .n { margin-left: 5px; color: var(--ash); font-size: 12px; font-weight: 500; }
+.seg > .m { position: absolute; right: -6px; top: -6px; }
+
+/* Shelf header: title + See all */
+.shelf { display: flex; align-items: baseline; justify-content: space-between; padding: 0 20px; }
+.shelf h4 { font: 700 22px/1.2 var(--sans); letter-spacing: -.02em; }
+.shelf a { font: 400 17px/1 var(--sans); color: var(--accent); }
+.hscroll { display: flex; gap: 12px; overflow: hidden; padding: 0 20px; }
+
+/* App-style row (App Store list row) */
+.arow { display: grid; grid-template-columns: 60px 1fr auto; gap: 14px; align-items: center; padding: 10px 20px; position: relative; }
+.arow::after { content: ""; position: absolute; left: 94px; right: 0; bottom: 0; height: .5px; background: var(--line); }
+.arow:last-child::after { display: none; }
+.arow .logo { width: 60px; height: 60px; border-radius: 22%; background: linear-gradient(160deg, var(--av1), var(--av2)); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.08); }
+.arow .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.arow .tx .a { font: 500 17px/1.25 var(--sans); letter-spacing: -.01em; }
+.arow .tx .b { font-size: 13px; color: var(--ash); }
+
+/* App Store info strip */
+.strip { display: flex; overflow: hidden; padding: 12px 0; }
+.strip > div { flex: none; min-width: 104px; padding: 0 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; position: relative; }
+.strip > div + div::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: .5px; background: var(--line); }
+.strip .k { color: var(--ash); font-size: 10px; }
+.strip .v { font: 700 20px/1.15 var(--sans); color: var(--stone); letter-spacing: -.01em; }
+.strip .s { font-size: 12px; color: var(--ash); }
+
+/* Story card (App Store Today) */
+.story { position: relative; border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow); }
+.story > .img { border-radius: 0; }
+.story .over { position: absolute; left: 20px; right: 20px; z-index: 3; }
+
+/* Grouped list */
+.group { background: var(--surface); border-radius: var(--r-tile); overflow: hidden; }
+.group > .gr { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; position: relative; font-size: 16px; }
+.group > .gr + .gr::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; height: .5px; background: var(--line); }
+.group > .gr .k { color: var(--ash); }
+
+/* Credits */
+.cr { display: grid; grid-template-columns: 108px 1fr auto; align-items: center; gap: 8px; min-height: 44px; }
+.cr > .cap { color: var(--ash); font-size: 10px; }
+.cr .nm { display: flex; align-items: center; gap: 10px; font-size: 16px; min-width: 0; }
+.credline { font: 400 14px/1.7 var(--sans); color: var(--text); }
+.credline .k { color: var(--ash); font-size: 10px; margin-right: 6px; }
+
+/* Facts, as a grouped card */
+.facts { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; row-gap: 12px; padding: 16px; background: var(--surface); border-radius: var(--r-tile); }
+.facts > * { font-size: 15px; }
+.facts > .cap { color: var(--ash); font-size: 14px; }
+
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-radius: 14px 14px 0 0; padding: 24px 20px 40px; z-index: 8; box-shadow: 0 -20px 60px rgba(0,0,0,.5); }
+.sheet::before { content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 36px; height: 5px; border-radius: 3px; background: var(--grabber); }
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); z-index: 7; }
+.modal { position: absolute; z-index: 8; background: var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.7); }
+.banner { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin: 4px 16px 8px; background: var(--surface); border-radius: var(--r-tile); font-size: 14px; color: var(--stone); }
+.banner b { color: var(--text); font-weight: 600; }
+.state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 48px 32px; }
+.state .serif { font: 700 26px/1.15 var(--sans); letter-spacing: -.02em; }
+.state p { color: var(--stone); max-width: 30ch; }
+.endmark { padding: 40px 24px 56px; text-align: center; }
+.endmark .serif { font: 700 22px/1.2 var(--sans); letter-spacing: -.02em; font-style: normal; }
+.endmark p { color: var(--ash); font-size: 14px; margin-top: 6px; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; background: var(--material); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border-top: .5px solid var(--line); z-index: 6; }
+.progress { height: 4px; border-radius: 2px; background: var(--raised); position: relative; overflow: hidden; }
+.progress i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--text); border-radius: 2px; }
+.steps-h { display: flex; gap: 4px; }
+.steps-h i { flex: 1; height: 4px; border-radius: 2px; background: var(--raised); }
+.steps-h i.on { background: var(--text); }
+.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; background: var(--raised); border-radius: 6px; font: 600 12px/1 var(--sans); color: var(--stone); }
+.track { display: flex; align-items: center; gap: 10px; }
+.track .seg-l { flex: 1; height: 3px; border-radius: 2px; background: var(--raised); }
+.track .seg-l.on { background: var(--accent); }
+.node { width: 12px; height: 12px; border-radius: 50%; background: var(--raised); }
+.node.on { background: var(--accent); }
+.bubble { max-width: 76%; padding: 9px 14px; border-radius: 19px; font-size: 16px; line-height: 1.35; }
+.bubble.them { background: var(--surface); align-self: flex-start; }
+.bubble.me { background: var(--accent); color: var(--on-accent); align-self: flex-end; }
+.range { height: 4px; border-radius: 2px; background: var(--raised); position: relative; margin: 16px 0; }
+.range i { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 2px; }
+.range b { position: absolute; top: -12px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+.hover-ring { box-shadow: 0 0 0 2px var(--text); }
+.selnum { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: 700 12px/1 var(--sans); z-index: 2; }
+.selnum.off { background: rgba(10,10,11,.35); border: 1.5px solid rgba(255,255,255,.85); }
+.meter { display: flex; gap: 4px; }
+.meter i { flex: 1; height: 5px; background: var(--raised); border-radius: 3px; }
+.meter i.on { background: var(--accent); }
+
+/* Full-bleed media: covers and heroes that sit directly in the screen run edge to edge */
+.phone > .rel > .img, .phone > .body > .img, .phone > .body > .rel > .img:first-child { border-radius: 0; }
+.phone .post > .grid2 { margin: 0 12px; border-radius: 18px; overflow: hidden; }
+.phone .post > .grid2 > .img { border-radius: 0; }
+
+
+/* ================= v4: themes ================= */
+/* Light theme: Work, Messages, notifications and forms follow the phone; this is how they look in light mode.
+   Media surfaces (feed, Explore, profiles, viewers, events, Saved) stay dark: wrap them in .dark. */
+.light {
+  --ink: #FFFFFF; --surface: #F2F2F7; --raised: #E5E5EA; --line: rgba(60, 60, 67, .22); --ph: #E5E5EA;
+  --text: #0A0A0B; --stone: #48484D; --ash: #636366;
+  --accent: #2F4FE0; --on-accent: #FFFFFF; --alert: #B42318;
+  --material: rgba(255, 255, 255, .8); --av1: #dcdce1; --av2: #c4c4ca;
+  --sheet: #FFFFFF; --grabber: #C7C7CC; --rail: #F7F7F9;
+}
+.light, .dark { color: var(--text); }
+.phone.light { background: var(--ink); }
+.dark { background: var(--ink); }
+.light .tagline.g { background: rgba(47, 79, 224, .1); }
+.light .btn.get { background: var(--surface); }
+
+/* ================= v4: Android ================= */
+.phone.android { border-radius: 36px; }
+.android .island { width: 13px; height: 13px; border-radius: 50%; top: 15px; }
+.android .status { height: 44px; padding: 6px 26px 0 28px; font-size: 14px; font-weight: 500; }
+.android .tabs { height: 80px; padding: 12px 0 18px; background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-top: 0; }
+.android .tabs a { gap: 4px; font-size: 12px; font-weight: 500; }
+.android .tabs a i.ph, .android .tabs a i.ph-fill { font-size: 22px; padding: 5px 20px; border-radius: 16px; }
+.android .tabs a.on i { background: var(--raised); }
+.android .home-ind { width: 108px; height: 4px; bottom: 6px; opacity: .6; }
+.android .seg { background: none; padding: 0; margin: 0; border-radius: 0; border-bottom: .5px solid var(--line); }
+.android .seg a { height: 48px; border-radius: 0; border-bottom: 3px solid transparent; }
+.android .seg a.on { background: none; box-shadow: none; color: var(--accent); border-bottom-color: var(--accent); }
+.android .bar { background: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.android .pill { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20, 20, 22, .82); }
+.android .sheet { border-radius: 28px 28px 0 0; }
+.android .top.c .ttl { margin-right: auto; margin-left: 4px; }
+
+/* ================= v4: right-to-left ================= */
+[dir="rtl"] { --sans: "Noto Sans Arabic", "Geist", system-ui, sans-serif; --serif: "Noto Naskh Arabic", "Cormorant Garamond", serif; }
+[dir="rtl"] * { letter-spacing: 0 !important; }
+[dir="rtl"] .cap.ed, [dir="rtl"] .strip .k, [dir="rtl"] .cr > .cap, [dir="rtl"] .credline .k { text-transform: none; font-size: 12px; }
+[dir="rtl"] .arow::after { left: 0; right: 94px; }
+[dir="rtl"] .strip > div + div::before { left: auto; right: 0; }
+[dir="rtl"] .selnum { right: auto; left: 8px; }
+[dir="rtl"] .ib .pip { right: auto; left: 9px; }
+[dir="rtl"] ol.notes li { padding-left: 0; padding-right: 30px; }
+[dir="rtl"] .group > .gr + .gr::before { left: 0; right: 16px; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+[dir="rtl"] .seg a .n { margin-left: 0; margin-right: 5px; }
+
+
+/* ================= v5: fixes from the Nov 24 review ================= */
+/* Available for work gets its own colour, so it never reads as an unread dot (.dot.w stays accent). */
+:root, .dark { --avail: #30D158; }
+.light { --avail: #1E8E3E; }
+.dot { background: var(--avail); }
+.dot.w { background: var(--accent); }
+
+/* Masonry was used on six screens but never defined, so grids fell back to stacked full-width images. */
+.masonry { column-count: 2; column-gap: 4px; }
+.masonry > * { display: block; width: 100%; break-inside: avoid; margin-bottom: 4px; }
+.desk .masonry { column-count: 4; column-gap: 8px; }
+.desk .masonry > * { margin-bottom: 8px; }
+
+/* Tap targets: the look stays, the touch area grows to 44pt (48dp on Android) with an invisible hit box. */
+.btn.get, .chip, .seg a, .tagline.tap, .hit { position: relative; }
+.btn.get::after, .chip::after, .seg a::after, .tagline.tap::after, .hit::after { content: ""; position: absolute; inset: -7px -2px; }
+.chip::after { inset: -5px -2px; }
+.chip.sm::after { inset: -7px -2px; }
+.seg a::after { inset: -6px 0; }
+.android .btn.get::after, .android .chip.sm::after { inset: -9px -2px; }
+.android .chip::after { inset: -7px -2px; }
+.android .seg a::after { display: none; }
+.android .btn { min-height: 48px; }
+.btn.sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn.sm::after { content: ""; position: absolute; inset: -4px -2px; }
+.btn.sm { position: relative; }
+.android .btn.sm::after { inset: -6px -2px; }
+.retry { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font: 600 14px/1 var(--sans); color: var(--accent); }
+
+/* Disabled until the form is valid. */
+.btn.dis { pointer-events: none; }
+
+/* Right to left: logical properties, so components flip without a second design. */
+.tl { left: auto; inset-inline-start: 12px; } .tr { right: auto; inset-inline-end: 12px; }
+.bl { left: auto; inset-inline-start: 12px; } .br { right: auto; inset-inline-end: 12px; }
+.toggle::after { left: auto; inset-inline-start: 2px; }
+.toggle.on::after { left: auto; inset-inline-start: 22px; }
+.progress i { left: auto; inset-inline-start: 0; }
+[dir="rtl"] .range { transform: scaleX(-1); }
+.rail { border-right: 0; border-inline-end: .5px solid var(--line); }
+.lbl { padding-left: 0; padding-inline-start: 4px; }
+.top { padding-inline: 20px 8px; }
+.top.c { padding-inline: 4px; }
+.top.lt { padding-inline: 20px 12px; }
+.android .top.c .ttl { margin-right: 0; margin-left: 0; margin-inline: 4px auto; }
+[dir="rtl"] ol.notes li::before { left: auto; right: 0; }
+[dir="rtl"] .status { padding: 4px 34px 0 30px; }
+/* The wordmark keeps its tracking and Latin face in every language; only Arabic text drops letter-spacing. */
+[dir="rtl"] .wm { letter-spacing: .34em !important; font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; direction: ltr; unicode-bidi: isolate; }
+
+/* New pieces used by the added screens */
+.code { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.code > span { height: 56px; border-radius: 12px; background: var(--surface); border: 1.5px solid transparent; display: grid; place-items: center; font: 600 24px/1 var(--sans); color: var(--text); }
+.code > span.focus { border-color: var(--accent); }
+.code.err > span { border-color: var(--alert); }
+.errline { display: flex; gap: 8px; align-items: flex-start; color: var(--alert); font-size: 14px; }
+.sysdlg { position: absolute; left: 40px; right: 40px; top: 50%; transform: translateY(-50%); z-index: 9; background: rgba(40,40,42,.92); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); border-radius: 14px; text-align: center; overflow: hidden; }
+.sysdlg .bd { padding: 20px 16px 16px; display: grid; gap: 4px; }
+.sysdlg .bd b { font: 600 17px/1.3 var(--sans); }
+.sysdlg .bd span { font-size: 13px; color: var(--stone); }
+.sysdlg .ac { display: grid; grid-template-columns: 1fr 1fr; border-top: .5px solid var(--line); }
+.sysdlg .ac a { min-height: 44px; display: grid; place-items: center; color: #0A84FF; font-size: 17px; }
+.sysdlg .ac a + a { border-inline-start: .5px solid var(--line); font-weight: 600; }
+.android .sysdlg { left: 24px; right: 24px; background: #2B2930; border-radius: 28px; text-align: start; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.android .sysdlg .bd { padding: 24px 24px 8px; gap: 12px; }
+.android .sysdlg .bd b { font-size: 22px; font-weight: 400; }
+.android .sysdlg .ac { grid-template-columns: 1fr; border: 0; padding: 8px 16px 16px; gap: 8px; }
+.android .sysdlg .ac a { border: 0; min-height: 48px; border-radius: 24px; background: #4A4458; color: #E8DEF8; font-size: 14px; font-weight: 500; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; }
+.bars i { flex: 1; background: var(--raised); border-radius: 4px 4px 0 0; }
+.bars i.on { background: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+<header data-board></header>
+
+<div class="intro">
+  <h1>Casting Call</h1>
+  <div>
+    <p>A post with a moodboard, a caption and a structured gig behind it. It spreads like "We're hiring" on LinkedIn: through followers and normal ranking, never as a paid or forced insert. Every gig also lives in Work whether or not it was shared.</p>
+    <p>The facts strip (role, city, dates, pay) always comes from the linked gig, so a Casting Call can never say something the gig doesn't.</p>
+  </div>
+</div>
+
+<section class="sect">
+  <h2>Mobile · In the feed and in detail</h2>
+  <div class="frames">
+
+    <!-- A. In feed -->
+    <figure class="f">
+      <div class="phone">
+        <div data-status></div>
+        <div data-top></div>
+        <div class="body">
+          <article class="post">
+            <div class="row between px16 py12">
+              <span class="row g8"><span class="av s sq"></span><span class="stack"><span class="t13 w5">Casa Ferro <span class="vf"><i data-i="check"></i></span></span><span class="t12 muted">Casting call <span class="m">1</span></span></span></span>
+              <a class="ib" aria-label="More"><i data-i="more"></i></a>
+            </div>
+            <div class="rel">
+              <div class="grid2" style="gap:2px;grid-template-rows:1fr 1fr;aspect-ratio:4/5"><div class="img" style="grid-row:span 2"></div><div class="img"></div><div class="img"></div></div>
+            </div>
+            <div class="px16 py16">
+              <h3 class="serif s32">We're casting for SS27.</h3>
+              <p class="t14 muted mt8">Clean faces, strong walks, Miami-based. Three days on location in Wynwood.</p>
+            </div>
+            <div class="mx16 box" style="margin:0 16px">
+              <div class="facts px16" style="grid-template-columns:72px 1fr">
+                <span class="cap">Role</span><span>Models, women and men</span>
+                <span class="cap">City</span><span>Miami, FL</span>
+                <span class="cap">Dates</span><span class="tnum">12-14 Jan 2027</span>
+                <span class="cap">Pay</span><span class="tnum">$800-1,200/day <span class="m">2</span></span>
+                <span class="cap" style="border:0">Apply by</span><span class="tnum" style="border:0">20 Dec 2026</span>
+              </div>
+            </div>
+            <div class="px16 py16 row between">
+              <a class="btn acc">View casting <span class="m">3</span></a>
+              <span class="row g2"><a class="ib" aria-label="Share"><i data-i="share"></i></a><a class="ib" aria-label="Save gig"><i data-i="save"></i></a></span>
+            </div>
+          </article>
+        </div>
+        <nav data-tabs="home"></nav>
+      </div>
+      <figcaption>
+        <span class="tag">A · Default</span>
+        <h3>Casting Call in Home</h3>
+        <ol class="notes">
+          <li>"Casting call" sits in the author row, never on the image. It is the only feed post with a facts block, so it reads differently without shouting.</li>
+          <li>Pay is always shown. Gigs require a pay range or an explicit "Unpaid collaboration" label (open question 08).</li>
+          <li>"View casting" opens the gig in Work, which changes tabs on purpose so the person lands in the calm, structured mode. Saving here saves the gig, not the image.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <!-- B. Already applied -->
+    <figure class="f">
+      <div class="phone">
+        <div data-status></div>
+        <div data-top></div>
+        <div class="body">
+          <div class="rel" style="margin-top:-140px">
+            <div class="grid2" style="gap:2px;grid-template-rows:1fr 1fr;aspect-ratio:4/5"><div class="img" style="grid-row:span 2"></div><div class="img"></div><div class="img"></div></div>
+          </div>
+          <div class="px16 py16"><h3 class="serif s32">We're casting for SS27.</h3></div>
+          <div class="box" style="margin:0 16px">
+            <div class="facts px16" style="grid-template-columns:72px 1fr">
+              <span class="cap">Role</span><span>Models, women and men</span>
+              <span class="cap" style="border:0">Dates</span><span class="tnum" style="border:0">12-14 Jan 2027</span>
+            </div>
+          </div>
+          <div class="px16 py16 row g12">
+            <span class="row g8 t14"><i data-i="check" class="s"></i>Applied · In review <span class="m">1</span></span>
+            <span class="grow"></span><a class="btn">View application</a>
+          </div>
+        </div>
+        <nav data-tabs="home"></nav>
+      </div>
+      <figcaption>
+        <span class="tag">B · Applied</span>
+        <h3>Your status, in place</h3>
+        <ol class="notes"><li>When the viewer has applied, the CTA becomes their live status, so the feed never asks them to apply twice.</li></ol>
+      </figcaption>
+    </figure>
+
+    <!-- C. Closed -->
+    <figure class="f">
+      <div class="phone">
+        <div data-status></div>
+        <div data-top></div>
+        <div class="body">
+          <div class="rel" style="margin-top:-140px">
+            <div class="grid2 dim" style="gap:2px;grid-template-rows:1fr 1fr;aspect-ratio:4/5"><div class="img" style="grid-row:span 2"></div><div class="img"></div><div class="img"></div></div>
+
+          </div>
+          <div class="px16 py16"><h3 class="serif s32">We're casting for SS27.</h3></div>
+          <div class="px16 row between">
+            <span class="t14 muted">This casting has closed. <span class="m">1</span></span>
+            <a class="btn">Similar in Work</a>
+          </div>
+        </div>
+        <nav data-tabs="home"></nav>
+      </div>
+      <figcaption>
+        <span class="tag">C · Closed</span>
+        <h3>Closed or filled</h3>
+        <ol class="notes"><li>The post stays up as part of the brand's portfolio, but the facts strip collapses and ranking stops boosting it. It is shown at most once more to followers.</li></ol>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sect">
+  <h2>Mobile · Creating a Casting Call</h2>
+  <div class="frames">
+
+    <!-- D. Create menu -->
+    <figure class="f">
+      <div class="phone">
+        <div data-status></div>
+        <div data-top></div>
+        <div class="body"><div class="img r45"></div></div>
+        <div class="scrim"></div>
+        <div class="sheet">
+          <p class="t2 mt8">Create</p>
+          <div class="stack mt16 bt">
+            <a class="row g12 py16 bb" href="19-create-post.html"><i data-i="image"></i><span class="stack grow"><span class="t15 w5">Post</span><span class="t12 muted">Photos or a video up to 60 seconds, with credits.</span></span></a>
+            <a class="row g12 py16 bb"><i data-i="users"></i><span class="stack grow"><span class="t15 w5">Casting call <span class="m">1</span></span><span class="t12 muted">A moodboard post linked to a gig.</span></span></a>
+            <a class="row g12 py16 bb"><i data-i="work"></i><span class="stack grow"><span class="t15 w5">Gig only</span><span class="t12 muted">List it in Work without posting to the feed.</span></span></a>
+          </div>
+        </div>
+        
+      </div>
+      <figcaption>
+        <span class="tag">D · Create (+ in the top bar)</span>
+        <h3>What are you making?</h3>
+        <ol class="notes"><li>Casting call and Gig only appear for verified brands, agencies, photographers and APEX (open question 08). Everyone else goes straight to Post.</li></ol>
+      </figcaption>
+    </figure>
+
+    <!-- E. Link a gig -->
+    <figure class="f">
+      <div class="phone">
+        <div data-status></div>
+        <div class="top c"><a class="ib" aria-label="Close"><i data-i="close"></i></a><span class="ttl">Casting call</span><span class="cap" style="padding-right:12px">01 / 03</span></div>
+        <div class="body px16 py16">
+          <h2 class="t1">Which gig is this for?</h2>
+          <div class="stack mt16 bt">
+            <a class="row g12 py16 bb"><span class="radio on"></span><span class="stack grow"><span class="t14 w5">SS27 Lookbook · Models</span><span class="t12 muted tnum">Miami, 12-14 Jan, Open · 14 applicants</span></span></a>
+            <a class="row g12 py16 bb"><span class="radio"></span><span class="stack grow"><span class="t14 w5">Resort 27 Campaign · Stylist</span><span class="t12 muted tnum">Miami, 3-4 Feb · Draft</span></span></a>
+          </div>
+          <a class="row g12 py16 bb"><i data-i="plus"></i><span class="t14 w5">New gig <span class="m">1</span></span></a>
+        </div>
+        <div class="bar" style="border:0"><a class="btn pri lg full">Next: moodboard</a></div>
+      </div>
+      <figcaption>
+        <span class="tag">E · Step 1</span>
+        <h3>Link a gig</h3>
+        <ol class="notes"><li>New gig opens the gig form (see Work), then returns here. A Casting Call can't exist without a gig.</li></ol>
+      </figcaption>
+    </figure>
+
+
+    <!-- E2. Pick moodboard images (added in v5: the composer was missing step 2) -->
+    <figure class="f">
+      <div class="phone">
+        <div data-status></div>
+        <div class="top c"><a class="ib" aria-label="Back"><i data-i="back"></i></a><span class="ttl">Casting call</span><span class="cap" style="padding-inline-end:12px">02 / 03</span></div>
+        <div class="body">
+          <div class="px16 py8"><h2 class="t1">Pick the moodboard.</h2><p class="t13 muted mt4">Up to 10 images, in the order they should appear.</p></div>
+          <div class="seg"><a class="on">Recents</a><a>Albums</a><a>From your posts</a></div>
+          <div class="grid3" style="gap:2px">
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum">1</span></div>
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum off"></span></div>
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum">2</span></div>
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum off"></span></div>
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum">3</span></div>
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum off"></span></div>
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum off"></span></div>
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum off"></span></div>
+            <div class="rel"><div class="img r11" style="border-radius:0"></div><span class="selnum off"></span></div>
+          </div>
+        </div>
+        <div class="bar" style="border:0"><p class="t13 muted center" style="margin-bottom:8px">3 of 10 selected <span class="m">1</span></p><a class="btn pri lg full">Next: caption</a></div>
+      </div>
+      <figcaption>
+        <span class="tag">E2 · Step 2</span>
+        <h3>Pick the moodboard</h3>
+        <ol class="notes"><li>Order numbers show what's picked; the count under the grid says it in words for screen readers. Uses the system photo picker, so limited library access works.</li></ol>
+      </figcaption>
+    </figure>
+
+    <!-- F. Moodboard + caption + preview -->
+    <figure class="f">
+      <div class="phone">
+        <div data-status></div>
+        <div class="top c"><a class="ib" aria-label="Back"><i data-i="back"></i></a><span class="ttl">Casting call</span><span class="cap" style="padding-right:12px">03 / 03</span></div>
+        <div class="body">
+          <div class="px16"><span class="cap a">Preview</span></div>
+          <div class="grid2 mt8" style="gap:2px;grid-template-rows:1fr 1fr;aspect-ratio:16/11;margin:8px 16px 0"><div class="img" style="grid-row:span 2"></div><div class="img"></div><div class="img"></div></div>
+          <div class="px16 mt12 row g8"><span class="img r11" style="width:48px"></span><span class="img r11" style="width:48px"></span><span class="img r11" style="width:48px"></span><span class="box r11" style="width:48px;display:grid;place-items:center"><i data-i="plus" class="s"></i></span><span class="m">1</span></div>
+          <div class="px16 mt16">
+            <span class="lbl">Caption</span>
+            <div class="inp focus" style="align-items:flex-start;padding:12px 14px;min-height:88px">We're casting for SS27. Clean faces, strong walks, Miami-based.</div>
+          </div>
+          <div class="px16 mt16">
+            <span class="lbl">From the gig <span class="m">2</span></span>
+            <p class="t13 muted tnum">Models, Miami, 12-14 Jan, $800-1,200/day · <span class="u">Edit gig</span></p>
+          </div>
+        </div>
+        <div class="bar" style="border:0"><a class="btn pri lg full">Post casting call</a></div>
+      </div>
+      <figcaption>
+        <span class="tag">F · Step 3</span>
+        <h3>Caption and preview</h3>
+        <ol class="notes">
+          <li>Up to 10 moodboard images. Layout chosen automatically from 1, 3 or 4 images. Moodboard images are embedded too; they drive "Suggested talent".</li>
+          <li>Facts are read-only here. Editing the gig updates every Casting Call linked to it.</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="sect">
+  <h2>Desktop web</h2>
+  <div class="frames">
+    <figure class="f wide">
+      <div class="scrollx">
+        <div class="desk">
+          <aside data-rail="home"></aside>
+          <div class="dm">
+            <div class="dtop"><div class="seg" style="border:0;padding:0"><a class="on">For you</a><a>Following</a></div><div data-dicons></div></div>
+            <div class="dbody">
+              <article style="display:grid;grid-template-columns:560px 320px;gap:48px;justify-content:center;padding:40px 0">
+                <div class="rel">
+                  <div class="grid2" style="gap:2px;grid-template-rows:1fr 1fr;aspect-ratio:4/5"><div class="img" style="grid-row:span 2"></div><div class="img"></div><div class="img"></div></div>
+
+                </div>
+                <div class="stack" style="padding-top:8px">
+                  <div class="row g8"><span class="av s sq"></span><span class="stack"><span class="t13 w5">Casa Ferro <span class="vf"><i data-i="check"></i></span></span><span class="t12 muted">Casting call</span></span></div>
+                  <h3 class="serif s40 mt24">We're casting for SS27.</h3>
+                  <p class="t14 muted mt12">Clean faces, strong walks, Miami-based. Three days on location in Wynwood.</p>
+                  <div class="facts mt24 bt" style="grid-template-columns:88px 1fr">
+                    <span class="cap">Role</span><span>Models, women and men</span>
+                    <span class="cap">City</span><span>Miami, FL</span>
+                    <span class="cap">Dates</span><span class="tnum">12-14 Jan 2027</span>
+                    <span class="cap">Pay</span><span class="tnum">$800-1,200/day</span>
+                    <span class="cap">Apply by</span><span class="tnum">20 Dec 2026</span>
+                  </div>
+                  <div class="row g8 mt24"><a class="btn acc lg">View casting</a><a class="btn lg"><i data-i="save" class="s"></i>Save gig</a><span class="m">1</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <span class="tag">Desktop · Default</span>
+        <h3>Casting Call as a spread</h3>
+        <ol class="notes"><li>The same spread layout as a standard post, with the facts strip in place of credits. View casting navigates to the gig's server-rendered URL in Work.</li></ol>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+</div>
+<script>
+/* APEX wireframe helpers. Fills repeated chrome so each page stays readable.
+   <i data-i="save"></i>         -> line icon
+   <div data-status></div>       -> phone status bar
+   <div data-top></div>          -> APEX top bar (wordmark, notifications, messages)
+   <div data-top="Work"></div>   -> top bar with a serif section title
+   <nav data-tabs="home"></nav>  -> mobile bottom tabs, active tab named
+   <aside data-rail="home"></aside> -> desktop left rail
+   <div data-dicons></div>       -> desktop top bar actions
+   <header data-board></header>  -> board breadcrumb and prev / next */
+(function () {
+  const PAGES = [
+    ['index.html', 'Index'],
+    ['01-onboarding.html', 'Onboarding'],
+    ['02-home.html', 'Home feed'],
+    ['03-explore.html', 'Explore'],
+    ['04-post-detail.html', 'Post detail'],
+    ['05-casting-call.html', 'Casting Call'],
+    ['06-profile.html', 'Profile'],
+    ['07-work.html', 'Work'],
+    ['08-gig-board.html', 'Gig board'],
+    ['09-gig-detail.html', 'Gig detail and apply'],
+    ['10-messages.html', 'Messages'],
+    ['11-event.html', 'APEX event'],
+    ['12-saved.html', 'Saved'],
+    ['13-themes.html', 'Light and dark'],
+    ['14-android.html', 'Android'],
+    ['15-rtl.html', 'Arabic, right to left'],
+    ['16-global.html', 'Global'],
+    ['17-account.html', 'Account and settings'],
+    ['18-booking.html', 'Booking'],
+    ['19-create-post.html', 'Create a post'],
+  ];
+
+  /* Phosphor icon names (https://phosphoricons.com). Regular weight; "fill:" prefix uses the fill weight. */
+  const P = {
+    home: 'house', explore: 'magnifying-glass', search: 'magnifying-glass', create: 'plus-square', work: 'briefcase',
+    profile: 'user', tabsaved: 'bookmark-simple', bell: 'bell', msg: 'chat-circle', save: 'bookmark-simple', saved: 'fill:bookmark-simple',
+    heart: 'heart', share: 'export', more: 'dots-three', back: 'caret-left', close: 'x', camera: 'camera',
+    filter: 'sliders-horizontal', play: 'fill:play', pause: 'pause', muted: 'speaker-slash', sound: 'speaker-high',
+    check: 'check', chev: 'caret-right', chevd: 'caret-down', plus: 'plus', pin: 'map-pin', cal: 'calendar-blank',
+    attach: 'paperclip', send: 'paper-plane-right', grid: 'squares-four', video: 'video-camera', flag: 'flag',
+    link: 'link', ext: 'arrow-square-out', image: 'image', upload: 'upload-simple', edit: 'pencil-simple',
+    clock: 'clock', alert: 'warning-circle', refresh: 'arrow-clockwise', offline: 'wifi-slash', star: 'star',
+    x: 'x', ticket: 'ticket', globe: 'globe', sliders: 'sliders-horizontal', users: 'users', eye: 'eye',
+    lock: 'lock-simple', mail: 'envelope-simple', apple: 'apple-logo', g: 'google-logo', contacts: 'address-book',
+    invite: 'user-plus', seal: 'fill:seal-check', images: 'images', sparkle: 'sparkle', hanger: 'coat-hanger',
+    eyeoff: 'eye-slash', shield: 'shield-check', camerarot: 'camera-rotate', note: 'note-pencil', gear: 'gear-six',
+  };
+  const svg = (n, cls) => {
+    const v = P[n] || n;
+    const fill = v.startsWith('fill:');
+    const name = fill ? v.slice(5) : v;
+    return `<i class="${fill ? 'ph-fill' : 'ph'} ph-${name}${cls ? ' ' + cls : ''}" aria-hidden="true"></i>`;
+  };
+  window.wfIcon = svg;
+
+  const TABS = [['home', 'Home'], ['explore', 'Explore'], ['work', 'Work'], ['saved', 'Saved'], ['profile', 'Profile']];
+  const AR = { home: 'الرئيسية', explore: 'استكشاف', work: 'العمل', saved: 'المحفوظات', profile: 'الملف' };
+
+  document.querySelectorAll('[data-status]').forEach((el) => {
+    el.classList.add('status');
+    el.innerHTML = '<span>9:41</span><span class="sys" aria-hidden="true">' + svg('fill:cell-signal-full') + svg('wifi-high') + svg('fill:battery-full') + '</span>';
+  });
+
+  document.querySelectorAll('[data-top]').forEach((el) => {
+    const t = el.getAttribute('data-top');
+    el.classList.add('top');
+    if (t) el.classList.add('lt');
+    const left = t ? `<span class="ttl">${t}</span>` : '<span class="wm" aria-label="APEX">APEX</span>';
+    const pip = el.hasAttribute('data-pip') ? '<span class="pip" aria-hidden="true"></span>' : '';
+    el.innerHTML = `${left}<span class="icons"><a class="ib" aria-label="Create">${svg('create')}</a><a class="ib" aria-label="Notifications">${svg('bell')}${pip}</a><a class="ib" aria-label="Messages">${svg('msg')}</a></span>`;
+  });
+
+  document.querySelectorAll('[data-tabs]').forEach((el) => {
+    const on = el.getAttribute('data-tabs');
+    el.classList.add('tabs');
+    el.setAttribute('aria-label', 'Main');
+    el.innerHTML = TABS.map(([k, l]) => `<a class="${k === on ? 'on' : ''}" ${k === on ? 'aria-current="page"' : ''}>${svg(k === on ? 'fill:' + (P[k === 'saved' ? 'tabsaved' : k] || k) : (k === 'saved' ? 'tabsaved' : k))}<span>${el.closest('[dir=rtl]') ? AR[k] : l}</span></a>`).join('') + '<span class="home-ind" aria-hidden="true"></span>';
+  });
+
+  document.querySelectorAll('[data-rail]').forEach((el) => {
+    const on = el.getAttribute('data-rail');
+    el.classList.add('rail');
+    el.setAttribute('aria-label', 'Main');
+    el.innerHTML = '<span class="wm">APEX</span>' +
+      '<a class="btn pri" style="margin:0 4px 16px;min-height:44px">' + svg('plus', 's') + (el.closest('[dir=rtl]') ? 'إنشاء' : 'Create') + '</a>' + TABS.map(([k, l]) => `<a class="${k === on ? 'on' : ''}" ${k === on ? 'aria-current="page"' : ''}>${svg(k === on ? 'fill:' + (P[k === 'saved' ? 'tabsaved' : k] || k) : (k === 'saved' ? 'tabsaved' : k))}${el.closest('[dir=rtl]') ? AR[k] : l}</a>`).join('') +
+      '<div class="me"><span class="av"></span><span class="stack"><span class="t13 w5">Ama Owusu</span><span class="t12 faint">@amaowusu</span></span></div>';
+  });
+
+  document.querySelectorAll('[data-dicons]').forEach((el) => {
+    el.classList.add('icons');
+    el.innerHTML = `<a class="ib" aria-label="Notifications">${svg('bell')}<span class="pip"></span></a><a class="ib" aria-label="Messages">${svg('msg')}</a>`;
+  });
+
+  document.querySelectorAll('.phone').forEach((el) => { const i = document.createElement('span'); i.className = 'island'; i.setAttribute('aria-hidden', 'true'); el.prepend(i); });
+  let tone = 0;
+  document.querySelectorAll('.img').forEach((el) => { if (!/td/.test(el.className)) el.classList.add('t' + (tone++ % 8)); });
+
+  document.querySelectorAll('.vf').forEach((el) => { el.innerHTML = svg('seal'); el.setAttribute('aria-label', 'Verified'); });
+
+
+  /* v5: every icon-only control gets a name for screen readers, in the page's language,
+     and drawn controls get the role a real control would have. */
+  const NAME = { back: 'Back', 'caret-left': 'Back', close: 'Close', x: 'Close', share: 'Share', more: 'More options',
+    save: 'Save', saved: 'Saved', heart: 'Like', camera: 'Search with a photo', filter: 'Filters', sliders: 'Filters',
+    play: 'Play', pause: 'Pause', muted: 'Turn sound on', sound: 'Turn sound off', send: 'Send', attach: 'Attach',
+    edit: 'Edit', flag: 'Report', link: 'Copy link', ext: 'Open in a new window', plus: 'Add', create: 'Create',
+    bell: 'Notifications', msg: 'Messages', search: 'Search', star: 'Shortlist', check: 'Select', eye: 'Insights',
+    'gear-six': 'Settings', 'dots-three-vertical': 'More options', image: 'Add photos', refresh: 'Try again', grid: 'Grid view', cal: 'Add to calendar' };
+  const NAME_AR = { back: 'رجوع', 'caret-left': 'رجوع', 'caret-right': 'رجوع', close: 'إغلاق', x: 'إغلاق', share: 'مشاركة',
+    more: 'خيارات أخرى', save: 'حفظ', heart: 'إعجاب', search: 'بحث', star: 'إضافة إلى المختصرة' };
+  const ownText = (el) => [...el.childNodes].filter((n) => !(n.nodeType === 1 && n.classList.contains('m'))).map((n) => n.textContent).join('').trim();
+  document.querySelectorAll('.ib, .btn, button').forEach((el) => {
+    if (el.hasAttribute('aria-label') || ownText(el)) return;
+    const ic = el.querySelector('i[data-i]');
+    if (!ic) return;
+    const k = ic.getAttribute('data-i');
+    const rtl = !!el.closest('[dir=rtl]');
+    const plain = k.replace(/^fill:/, '').replace(/-/g, ' ');
+    el.setAttribute('aria-label', (rtl && NAME_AR[k]) || NAME[k] || plain.charAt(0).toUpperCase() + plain.slice(1));
+  });
+  document.querySelectorAll('a.ib:not([href]), a.btn:not([href]), a.chip:not([href])').forEach((el) => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); });
+  document.querySelectorAll('.btn.dis').forEach((el) => el.setAttribute('aria-disabled', 'true'));
+  [['.toggle', 'switch'], ['.check', 'checkbox'], ['.radio', 'radio']].forEach(([s, r]) => document.querySelectorAll(s).forEach((el) => { el.setAttribute('role', r); el.setAttribute('aria-checked', String(el.classList.contains('on'))); }));
+  document.querySelectorAll('span.chip').forEach((el) => { el.setAttribute('role', 'button'); el.setAttribute('aria-pressed', String(el.classList.contains('on'))); });
+  document.querySelectorAll('.seg').forEach((el) => { el.setAttribute('role', 'tablist'); el.querySelectorAll(':scope > a').forEach((a) => { a.setAttribute('role', 'tab'); a.setAttribute('aria-selected', String(a.classList.contains('on'))); }); });
+  document.querySelectorAll('.selnum').forEach((el) => el.setAttribute('aria-label', el.classList.contains('off') ? 'Not selected' : 'Selected, ' + el.textContent.trim()));
+
+  document.querySelectorAll('i[data-i]').forEach((el) => {
+    el.outerHTML = svg(el.getAttribute('data-i'), el.className);
+  });
+
+  const here = (location.pathname.split('/').pop() || 'index.html');
+  const idx = Math.max(0, PAGES.findIndex(([f]) => f === here));
+  document.querySelectorAll('[data-board]').forEach((el) => {
+    el.classList.add('boardbar');
+    const prev = PAGES[idx - 1], next = PAGES[idx + 1];
+    const num = idx === 0 ? '' : String(idx).padStart(2, '0') + ' / ';
+    el.innerHTML = `<span class="crumb">APEX &nbsp;/&nbsp; Wireframes &nbsp;/&nbsp; <b>${num}${PAGES[idx][1]}</b></span>
+      <nav aria-label="Wireframe pages">${idx > 0 ? '<a href="index.html">Index</a>' : ''}${prev && idx > 1 ? `<a href="${prev[0]}">Prev: ${prev[1]}</a>` : ''}${next ? `<a href="${next[0]}">Next: ${next[1]}</a>` : ''}</nav>`;
+  });
+})();
+
+</script>
+</body>
+</html>

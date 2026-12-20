@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX Design Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Placeholder system until APEX hex codes and fonts arrive. All text pairs pass WCAG AA. */
+  :root {
+    --ink: #0B0B0C;        /* page */
+    --surface: #141416;    /* cards, sheets */
+    --raised: #1C1C1F;     /* inputs, hover */
+    --line: #2B2B30;       /* hairlines */
+    --bone: #F2F2F0;       /* primary text   17.5:1 on ink */
+    --stone: #A1A1A8;      /* secondary text  7.7:1 */
+    --ash: #84848C;        /* tertiary text   5.3:1 */
+    --accent: #5B7BFF;  /* the one accent, cobalt  5.4:1 */
+
+    --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px; --s16: 128px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--ink); color: var(--bone);
+    font: 400 16px/1.5 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s2); }
+  @media (min-width: 720px) { .wrap { padding: 0 var(--s6); } }
+
+  /* Type scale: 12 / 14 / 16 / 20 / 32 / 48 / 72 / 112 */
+  .cap { font: 500 12px/16px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+  .cap b { color: var(--bone); font-weight: 500; }
+  .display { font: 400 clamp(56px, 11vw, 112px)/.95 var(--serif); letter-spacing: -.02em; }
+  .display i { font-style: italic; color: var(--accent); }
+  h2 { font: 400 clamp(32px, 5vw, 48px)/1.05 var(--serif); letter-spacing: -.01em; margin: var(--s2) 0 var(--s3); }
+  h3 { font: 400 32px/1.1 var(--serif); }
+  h4 { font: 600 14px/20px var(--sans); }
+  p, li { color: var(--stone); max-width: 62ch; }
+  .lede { font: 400 20px/1.5 var(--sans); color: var(--bone); max-width: 40ch; }
+  strong { color: var(--bone); font-weight: 500; }
+
+  /* Masthead */
+  header.mast { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2);
+    padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .wordmark { font: 400 24px/1 var(--serif); letter-spacing: .32em; }
+  .hero { padding: var(--s12) 0 var(--s8); }
+  .hero .lede { margin-top: var(--s4); }
+
+  section { padding: var(--s8) 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; gap: var(--s4); }
+  @media (min-width: 720px) {
+    .split { grid-template-columns: 1fr 2fr; gap: var(--s6); }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .two { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Positioning contrast table */
+  .versus { display: grid; gap: 0; margin-top: var(--s4); border-top: 1px solid var(--line); }
+  .versus div { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .versus span:first-child { color: var(--bone); font-weight: 500; font-size: 14px; }
+  .versus span:last-child { font-size: 14px; color: var(--stone); }
+
+  /* Adjectives */
+  .word h3 { font-size: clamp(40px, 6vw, 56px); margin: var(--s1) 0 var(--s2); }
+  .word p { font-size: 14px; }
+  .word .not { margin-top: var(--s2); font-size: 12px; color: var(--ash); letter-spacing: .02em; }
+
+  /* Principles */
+  ol.principles { list-style: none; }
+  ol.principles li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--s2); padding: var(--s3) 0; border-bottom: 1px solid var(--line); max-width: none; }
+  ol.principles li:first-child { padding-top: 0; }
+  .num { font: 400 20px/1.3 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; }
+  ol.principles h4 { font: 400 24px/1.2 var(--serif); color: var(--bone); margin-bottom: var(--s1); }
+  ol.principles p { font-size: 14px; }
+
+  /* References */
+  .ref { padding: var(--s3) 0; border-top: 1px solid var(--line); }
+  .ref h4 { color: var(--bone); margin-bottom: var(--s1); }
+  .ref p { font-size: 14px; }
+  .ref .take { margin-top: var(--s1); font-size: 12px; color: var(--ash); }
+  .ref .take em { font-style: normal; color: var(--stone); }
+
+  /* Journeys */
+  .journey { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+  .journey header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s2); align-items: baseline; margin-bottom: var(--s3); }
+  .journey h3 { font-size: clamp(28px, 4vw, 32px); }
+  .steps { list-style: none; display: grid; gap: var(--s2); counter-reset: s; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); } }
+  .steps li { counter-increment: s; font-size: 14px; position: relative; padding-top: var(--s3); border-top: 1px solid var(--line); max-width: none; }
+  .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; top: var(--s1); left: 0; font: 500 12px/1 var(--sans); color: var(--ash); letter-spacing: .1em; }
+  .steps li .screen { display: block; font: 500 12px/16px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--bone); margin-bottom: 4px; }
+  .steps li.moment { border-top-color: var(--accent); }
+  .steps li.moment::before { color: var(--accent); }
+  .journey .meta { display: grid; gap: var(--s2); margin-top: var(--s3); }
+  @media (min-width: 720px) { .journey .meta { grid-template-columns: 2fr 1fr; } }
+  .journey .meta p { font-size: 14px; }
+
+  /* Credit line specimen */
+  .credits { font: 400 14px/1.7 var(--sans); color: var(--stone); }
+  .credits span { color: var(--ash); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-right: 6px; }
+  .credits a { color: var(--bone); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .credit-demo { display: grid; gap: var(--s3); align-items: end; margin-top: var(--s4); }
+  @media (min-width: 720px) { .credit-demo { grid-template-columns: 1fr 1fr; } }
+  .plate { aspect-ratio: 4 / 5; background:
+      radial-gradient(120% 80% at 70% 20%, #2a2a30 0%, #16161a 45%, #0B0B0C 100%);
+    position: relative; overflow: hidden; }
+  .plate::after { content: ""; position: absolute; left: 38%; top: 18%; width: 26%; height: 72%;
+    background: linear-gradient(180deg, #26262b, #101012); border-radius: 40% 40% 4px 4px / 18% 18% 4px 4px; opacity: .9; }
+  .plate .cap { position: absolute; left: var(--s2); bottom: var(--s2); z-index: 1; color: var(--bone); }
+
+  /* System */
+  .swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2); }
+  @media (min-width: 720px) { .swatches { grid-template-columns: repeat(4, 1fr); } }
+  .sw .chip { height: 72px; border: 1px solid var(--line); margin-bottom: var(--s1); }
+  .sw h4 { color: var(--bone); }
+  .sw p { font-size: 12px; color: var(--ash); font-variant-numeric: tabular-nums; }
+  .specimen { margin-top: var(--s6); display: grid; gap: var(--s3); }
+  .specimen .row { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--s2); align-items: baseline; padding-bottom: var(--s2); border-bottom: 1px solid var(--line); }
+  .specimen .row > .cap { color: var(--ash); }
+
+  /* Questions */
+  ol.questions { list-style: none; counter-reset: q; }
+  ol.questions li { counter-increment: q; display: grid; grid-template-columns: 3rem 1fr; gap: var(--s2); padding: var(--s3) 0; border-bottom: 1px solid var(--line); max-width: none; }
+  ol.questions li::before { content: counter(q, decimal-leading-zero); font: 400 20px/1.3 var(--serif); color: var(--accent); }
+  ol.questions h4 { color: var(--bone); font-size: 16px; margin-bottom: 4px; }
+  ol.questions p { font-size: 14px; }
+  ol.questions .prop { margin-top: var(--s1); color: var(--bone); }
+  ol.questions .prop::before { content: "Proposal  "; color: var(--ash); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+
+  footer { padding: var(--s8) 0 var(--s12); border-top: 1px solid var(--line); }
+  footer .display { font-size: clamp(40px, 7vw, 72px); }
+  footer p { margin-top: var(--s2); }
+
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <span class="wordmark" aria-label="APEX">APEX</span>
+    <span class="cap">Design brief <b>/ Platform, Phase 1</b> &nbsp;·&nbsp; 20.11.2026</span>
+  </header>
+
+  <div class="hero">
+    <p class="cap">00 / Positioning</p>
+    <h1 class="display" style="margin-top: var(--s3)">Fashion,<br><i>credited.</i></h1>
+    <p class="lede">A fashion publication you scroll. Every image names the people who made it. Every name leads to work.</p>
+  </div>
+
+  <!-- 01 POSITIONING -->
+  <section aria-labelledby="pos">
+    <div class="grid split">
+      <div>
+        <p class="cap">01 / Where we stand</p>
+        <h2 id="pos">The picture is the résumé.</h2>
+      </div>
+      <div>
+        <p>APEX is the digital home of the runway brand: the place where models, photographers, makeup artists, stylists and designers are discovered through their work, and hired because of it. Fans come for the inspiration. Brands come for the people behind it. Creatives come because both are here.</p>
+        <p style="margin-top: var(--s2)"><strong>The gap we fill:</strong> fashion already runs on credits. Magazines print them. Agencies track them. No app treats them as the product.</p>
+        <div class="versus" role="table" aria-label="How APEX differs">
+          <div role="row"><span role="cell">Instagram</span><span role="cell">Shows the work. Credits buried in captions. Hiring happens in DMs, unstructured.</span></div>
+          <div role="row"><span role="cell">LinkedIn</span><span role="cell">Structured hiring, no visual proof. Connections are cold requests.</span></div>
+          <div role="row"><span role="cell">Casting sites</span><span role="cell">Transactional and spam-prone. Nothing worth browsing.</span></div>
+          <div role="row"><span role="cell">APEX</span><span role="cell" style="color: var(--bone)">Inspiration and opportunity on one credited graph. The scroll earns the booking.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ADJECTIVES -->
+  <section aria-labelledby="adj">
+    <p class="cap">02 / Three words</p>
+    <h2 id="adj" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Three words</h2>
+    <div class="grid three" style="margin-top: var(--s3)">
+      <div class="word">
+        <p class="cap">i.</p>
+        <h3>Editorial</h3>
+        <p>Set like a magazine, not stacked like a social app. A strict type scale, numbered captions, credit lines typeset with care, and space around every image.</p>
+        <p class="not">Not: cards, avatars and counters competing with the photograph.</p>
+      </div>
+      <div class="word">
+        <p class="cap">ii.</p>
+        <h3>Assured</h3>
+        <p>Quiet chrome, declarative copy, one accent used sparingly. The interface speaks when asked and steps aside when the image is on screen.</p>
+        <p class="not">Not: hype, badges, streaks, red dots, exclamation marks.</p>
+      </div>
+      <div class="word">
+        <p class="cap">iii.</p>
+        <h3>Earned</h3>
+        <p>Connections come from shared credits. Verification means something. Gigs are real, finite and honest about pay. Status is built, not bought.</p>
+        <p class="not">Not: cold invites, follower counts as currency, paid inserts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PRINCIPLES -->
+  <section aria-labelledby="pri">
+    <div class="grid split">
+      <div>
+        <p class="cap">03 / Principles</p>
+        <h2 id="pri">Five rules every screen answers to.</h2>
+      </div>
+      <ol class="principles">
+        <li><span class="num">01</span><div><h4>The image is the interface.</h4><p>Edge-to-edge media. Controls appear on intent and fade on scroll. Nothing sits on top of a face.</p></div></li>
+        <li><span class="num">02</span><div><h4>Credits are the currency.</h4><p>The credit line is a first-class typographic element on every post, styled like a masthead credit: Shot by, Modeled by, Makeup by, Styled by, Designed by. Every name is a door.</p></div></li>
+        <li><span class="num">03</span><div><h4>Two tempos, never mixed.</h4><p>Home and Explore are endless and immersive. Work is finite and structured, like a call sheet: lists, rules, tabular figures, and an end ("That's every match today."). Work never leaks into Home except through a Casting Call the user would have seen anyway.</p></div></li>
+        <li><span class="num">04</span><div><h4>Earned, not asked.</h4><p>No connect button. "Worked with" forms when credits are accepted. DMs are gated. Hiring starts with a structured booking request, not a cold message.</p></div></li>
+        <li><span class="num">05</span><div><h4>No vanity numbers in public.</h4><p>Like counts stay private to the author. Profiles lead with credits, collaborators and APEX shows walked. We measure saves, return visits and bookings, not minutes.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CREDIT LINE SPECIMEN -->
+  <section aria-labelledby="cred">
+    <p class="cap">04 / The signature element</p>
+    <h2 id="cred">The credit line.</h2>
+    <p>If one detail makes APEX recognisable, it is this. Set small, uppercase role, sentence-case name, hairline underline. Present on every post in every surface: feed, grid hover, post detail, share card, SEO page.</p>
+    <div class="credit-demo">
+      <div class="plate" role="img" aria-label="Placeholder runway image">
+        <span class="cap">01 / Fashion in the city</span>
+      </div>
+      <div>
+        <p class="cap" style="margin-bottom: var(--s2)">Miami, Art Basel week</p>
+        <h3 style="margin-bottom: var(--s3)">After dark, in ivory.</h3>
+        <p class="credits">
+          <span>Shot by</span><a href="#cred">Inès Laurent</a><br>
+          <span>Modeled by</span><a href="#cred">Ama Owusu</a><br>
+          <span>Makeup by</span><a href="#cred">Rafa Dominguez</a><br>
+          <span>Styled by</span><a href="#cred">Jun Park</a><br>
+          <span>Designed by</span><a href="#cred">The Ethereal</a>
+        </p>
+        <p style="margin-top: var(--s3); font-size: 12px; color: var(--ash)">Sample names. Pending credits show as "Credit requested" in ash until accepted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 REFERENCES -->
+  <section aria-labelledby="refs">
+    <p class="cap">05 / References</p>
+    <h2 id="refs">What we borrow, and what we leave.</h2>
+    <div class="grid two" style="gap: 0 var(--s6)">
+      <div class="ref"><h4>Print fashion magazines</h4><p>System, Self Service, i-D. The credits page, the numbered story, the confidence to leave a page mostly empty.</p><p class="take"><em>Take:</em> credit typography, captions, pacing. <em>Leave:</em> print-only density.</p></div>
+      <div class="ref"><h4>SSENSE editorial</h4><p>Proof that luxury restraint works on a screen: type-led, monochrome chrome, product never fighting the layout.</p><p class="take"><em>Take:</em> grid discipline, small-caps labels. <em>Leave:</em> commerce-first hierarchy.</p></div>
+      <div class="ref"><h4>Pinterest</h4><p>The best discovery mechanics ever shipped: masonry, the save gesture, boards, "more like this", visual search.</p><p class="take"><em>Take:</em> discovery and saving. <em>Leave:</em> busy chrome, promoted pins.</p></div>
+      <div class="ref"><h4>Instagram</h4><p>Feed rhythm, muted autoplay, gesture fluency and the grid-to-post transition people already expect.</p><p class="take"><em>Take:</em> motion and media handling. <em>Leave:</em> public likes, inserted ads.</p></div>
+      <div class="ref"><h4>LinkedIn Jobs</h4><p>Structured, filterable, matched, with return loops that are actually useful: new matches, views, status changes.</p><p class="take"><em>Take:</em> matching, application status, digests. <em>Leave:</em> feed noise, cold invites.</p></div>
+      <div class="ref"><h4>Comp cards and photographers' books</h4><p>The industry's own portfolio formats. A model's card: cover, stats line, four frames. A book: sequenced, one image per spread.</p><p class="take"><em>Take:</em> profile as book, not bio. <em>Leave:</em> nothing. This is the brief.</p></div>
+      <div class="ref"><h4>Apple Photos and TV</h4><p>Shared-element motion with real physics, dynamic type that never breaks a layout, accessibility treated as craft.</p><p class="take"><em>Take:</em> motion, haptics, a11y rigour.</p></div>
+      <div class="ref"><h4>apexfashionexperience.com</h4><p>Our own voice: dark, warm stage light, "Fashion lives here.", "01 / Fashion in the city". The app should feel like the site continued.</p><p class="take"><em>Take:</em> everything. The accent is a placeholder until APEX supplies its colors.</p></div>
+    </div>
+  </section>
+
+  <!-- 06 JOURNEYS -->
+  <section aria-labelledby="jrn">
+    <p class="cap">06 / Key journeys</p>
+    <h2 id="jrn">Four paths that must feel effortless.</h2>
+    <p>The cobalt rule marks the moment the journey succeeds or fails.</p>
+
+    <article class="journey">
+      <header><h3>A creative builds a portfolio</h3><span class="cap">Model, photographer, MUA, stylist, designer</span></header>
+      <ol class="steps">
+        <li><span class="screen">Onboarding</span>Picks Creative, then roles (multi-select) and city. Three screens, skippable after role.</li>
+        <li><span class="screen">Interests</span>Taps eight looks they love. Seeds the taste profile; no blank feed on day one.</li>
+        <li><span class="screen">Create</span>Uploads a look, adds a short walk video, tags collaborators by handle.</li>
+        <li><span class="screen">Credits</span>Collaborators receive a credit request. Each acceptance links the post to their book.</li>
+        <li class="moment"><span class="screen">Profile</span>Their book now shows own work and credited work, with "Worked with" faces. It reads like a comp card.</li>
+        <li><span class="screen">Available</span>Toggles Available for work. Gig matches start arriving in Work.</li>
+      </ol>
+      <div class="meta"><p><strong>Design weight:</strong> credit tagging must take seconds (handle autocomplete, recent collaborators, role remembered per person). A portfolio with three posts must still look finished.</p><p><strong>Measured by:</strong> posts with accepted credits, profiles with Available on.</p></div>
+    </article>
+
+    <article class="journey">
+      <header><h3>A brand posts a gig and hires</h3><span class="cap">Verified brand or agency</span></header>
+      <ol class="steps">
+        <li><span class="screen">Work</span>New gig: role, city, dates, pay range, requirements (walk video, measurements).</li>
+        <li><span class="screen">Casting Call</span>Optional: share to feed as a moodboard post with caption. Followers see it; ranking decides the rest.</li>
+        <li><span class="screen">Suggested talent</span>Ranked by portfolio similarity to the moodboard, role, location, availability.</li>
+        <li class="moment"><span class="screen">Applicants</span>Reviews applicants as a wall of comp cards, not a table of names. Shortlist, compare, message.</li>
+        <li><span class="screen">Book</span>Marks booked. Others get a respectful "Position filled".</li>
+        <li><span class="screen">Credits</span>The resulting shoot is posted with credits. "Worked with" forms. The loop closes.</li>
+      </ol>
+      <div class="meta"><p><strong>Design weight:</strong> applicant review is the brand's whole experience of APEX. Fast keyboard triage on web; swipe-free, deliberate decisions on mobile.</p><p><strong>Measured by:</strong> applications per gig, time to booking, rebooks.</p></div>
+    </article>
+
+    <article class="journey">
+      <header><h3>Scroll, save, book</h3><span class="cap">Fan or brand, from inspiration to hire</span></header>
+      <ol class="steps">
+        <li><span class="screen">Home</span>Scrolls. Video autoplays muted. Saves a look with a long press or the save icon.</li>
+        <li><span class="screen">Board</span>Files it to "SS27 references". Saving stays one tap; boards are optional.</li>
+        <li><span class="screen">Intent</span>On the third save of one photographer: "You keep coming back to Inès Laurent." Follow, or see the book.</li>
+        <li><span class="screen">Profile</span>The book, credits, Worked with, Available for work.</li>
+        <li class="moment"><span class="screen">Book</span>A verified brand sends a booking request: role, dates, rate. A fan sees Follow, never a cold message.</li>
+        <li><span class="screen">Messages</span>Creative accepts; the conversation opens with the request pinned on top.</li>
+      </ol>
+      <div class="meta"><p><strong>Design weight:</strong> the intent prompt appears once per creative, inline, quiet, dismissible. It must feel like a good editor's note, not a sales nudge.</p><p><strong>Measured by:</strong> saves per session, return visits, save-to-booking rate.</p></div>
+    </article>
+
+    <article class="journey">
+      <header><h3>Apply to walk an APEX show</h3><span class="cap">Model, designer, MUA, intern</span></header>
+      <ol class="steps">
+        <li><span class="screen">Feed or Explore</span>Sees APEX's post: "Runway presented by The Ethereal. Miami, 04.12.2026."</li>
+        <li><span class="screen">Event</span>Full-bleed event page: venue, date, lineup, past shows, Tickets (links out), Apply.</li>
+        <li><span class="screen">Choose track</span>Walk, Designer, Makeup, Internship.</li>
+        <li class="moment"><span class="screen">Apply</span>Prefilled from the profile. Missing walk video? Record or upload under 60 seconds, right here.</li>
+        <li><span class="screen">Work</span>Status lives under Applications: Received, In review, Selected, Not this time.</li>
+        <li><span class="screen">After the runway</span>Show posts credit everyone who walked. Their books gain an APEX credit.</li>
+      </ol>
+      <div class="meta"><p><strong>Design weight:</strong> the application is the brand promise in miniature. Two minutes, no re-typing, and an honest status at every step.</p><p><strong>Measured by:</strong> applications per event, completion rate, selected creatives who post.</p></div>
+    </article>
+  </section>
+
+  <!-- 07 STARTING SYSTEM -->
+  <section aria-labelledby="sys">
+    <p class="cap">07 / Starting system</p>
+    <h2 id="sys">Placeholder until APEX's palette and fonts arrive.</h2>
+    <p>Every pair below passes WCAG AA for body text. Swapping in brand values later changes tokens only; no screen is redesigned.</p>
+    <div class="swatches" style="margin-top: var(--s4)">
+      <div class="sw"><div class="chip" style="background:#0B0B0C"></div><h4>Ink</h4><p>#0B0B0C · page</p></div>
+      <div class="sw"><div class="chip" style="background:#141416"></div><h4>Surface</h4><p>#141416 · sheets</p></div>
+      <div class="sw"><div class="chip" style="background:#1C1C1F"></div><h4>Raised</h4><p>#1C1C1F · inputs</p></div>
+      <div class="sw"><div class="chip" style="background:#2B2B30"></div><h4>Line</h4><p>#2B2B30 · hairlines</p></div>
+      <div class="sw"><div class="chip" style="background:#F2F2F0"></div><h4>Text</h4><p>#F2F2F0 · 17.5:1</p></div>
+      <div class="sw"><div class="chip" style="background:#A1A1A8"></div><h4>Stone</h4><p>#A1A1A8 · 7.7:1</p></div>
+      <div class="sw"><div class="chip" style="background:#84848C"></div><h4>Ash</h4><p>#84848C · 5.3:1</p></div>
+      <div class="sw"><div class="chip" style="background:#5B7BFF"></div><h4>Cobalt</h4><p>#5B7BFF, accent · 5.4:1</p></div>
+    </div>
+    <div class="specimen">
+      <div class="row"><span class="cap">Display serif</span><span style="font: 400 48px/1 var(--serif)">Fashion lives here.</span></div>
+      <div class="row"><span class="cap">UI grotesk</span><span style="font: 500 16px/1.5 var(--sans)">Apply to walk · Available for work · 12 new matches</span></div>
+      <div class="row"><span class="cap">Caption</span><span class="cap" style="color: var(--bone)">02 / Beyond the expected</span></div>
+      <div class="row"><span class="cap">Scale</span><span style="font-size: 14px; color: var(--stone)">12, 14, 16, 20, 32, 48, 72, 112. Spacing on an 8pt grid. Cormorant Garamond and Geist are free stand-ins.</span></div>
+      <div class="row"><span class="cap">Accent rule</span><span style="font-size: 14px; color: var(--stone)">Cobalt is used for one thing per screen at most: the primary action, the Available dot, or the live state. Never decoration.</span></div>
+    </div>
+  </section>
+
+  <!-- 08 OPEN QUESTIONS -->
+  <section aria-labelledby="q">
+    <div class="grid split">
+      <div>
+        <p class="cap">08 / For your review</p>
+        <h2 id="q">Decisions that shape the wireframes.</h2>
+        <p>Each has a proposal. Approve, change or reject.</p>
+      </div>
+      <ol class="questions">
+        <li><div><h4>How does a brand reach a creative it just discovered?</h4><p>Your DM rule (follows, worked with, applied to) blocks the "scroll, save, book" journey for a brand the creative has never met.</p><p class="prop">Verified brands and agencies send a structured booking request (role, dates, rate). It lands in a separate Requests inbox; accepting opens the conversation. Fans cannot message creatives.</p></div></li>
+        <li><div><h4>Public counts</h4><p>Likes and followers on public surfaces.</p><p class="prop">Hide like counts publicly (author still sees them). Show follower count small on profiles; lead with credits, Worked with and APEX shows.</p></div></li>
+        <li><div><h4>Model measurements</h4><p>Height, sizes and similar stats are essential for casting and sensitive.</p><p class="prop">Visible to verified brands and agencies only, plus anyone the model applies to. Hidden from fans and the public web page.</p></div></li>
+        <li><div><h4>Work's visual tempo</h4><p>Work should feel calmer and more structured than the feed.</p><p class="prop">Same dark palette; the change is structural: lists, hairlines, tabular figures, no autoplay. A light "call sheet" theme is possible but splits the brand.</p></div></li>
+        <li><div><h4>Tickets</h4><p>No in-app payments in Phase 1.</p><p class="prop">Event pages link out to the current ticketing provider, with the ticket schema in place for later. Tell me which provider.</p></div></li>
+        <li><div><h4>Verification</h4><p>Only verified brands, agencies and APEX can post gigs.</p><p class="prop">Manual review by the APEX team in an admin queue for Phase 1.</p></div></li>
+        <li><div><h4>Brand assets</h4><p>Hex codes, fonts and logo files (SVG preferred).</p><p class="prop">Proceed with the placeholder above; swap tokens when they arrive.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p class="cap">Next</p>
+    <p class="display" style="margin-top: var(--s2)">Wireframes, <i>after your notes.</i></p>
+    <p>Step 2 covers onboarding, Home, Explore, post detail, Casting Call, profile, Work, gig board, gig detail and apply, messages and the APEX event page, for mobile and desktop web.</p>
+  </footer>
+
+</div>
+</body>
+</html>
