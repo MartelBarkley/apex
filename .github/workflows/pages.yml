@@ -1,0 +1,73 @@
+# Builds the Expo web version of apps/mobile and publishes it to GitHub Pages.
+# One-time setup: repo Settings > Pages > Source: GitHub Actions.
+name: Deploy prototype to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Pages serves the site at /<repo-name>/, so tell Expo about that path.
+      - name: Set base path
+        working-directory: apps/mobile
+        env:
+          BASE_URL: /${{ github.event.repository.name }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cfg = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            cfg.expo.experiments = { ...cfg.expo.experiments, baseUrl: process.env.BASE_URL };
+            fs.writeFileSync("app.json", JSON.stringify(cfg, null, 2));
+          '
+
+      - name: Export web build
+        working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_APP_MODE: full
+        run: npx expo export --platform web
+
+      # Keep the prototype out of search results (it uses stand-in photos).
+      # Pages has no server-side routing: serve the app for any unknown path so deep links work.
+      - name: Noindex and single-page fallback
+        working-directory: apps/mobile
+        run: |
+          sed -i 's|<head>|<head><meta name="robots" content="noindex, nofollow">|' dist/index.html
+          grep -q 'name="robots"' dist/index.html
+          cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/mobile/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
