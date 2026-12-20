@@ -2,6 +2,8 @@
 
 Monorepo for the APEX app. The brief is in `CLAUDE.md`; the wireframes are in `design/wireframes/`.
 
+**Live prototype:** https://martelbarkley.github.io/apex/ (web build of `apps/mobile`, redeployed on every push to `main`; sample content only).
+
 ```
 apps/mobile     Expo (React Native) app for iOS and Android. Also runs in a browser for quick looks.
 packages/ui     Design tokens and components (placeholder colors and fonts until APEX's arrive)
