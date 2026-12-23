@@ -30,7 +30,7 @@ export function ProfileView({ person, own }: { person: Person; own?: boolean }) 
   const { c } = useTheme();
   const { width } = useWindowDimensions();
   const { showAvail, canSeeMeasurements, canRequestBooking, viewer } = useSession();
-  const isCreative = person.kind === 'creative';
+  const isCreative = person.kind === 'person';
   const [tab, setTab] = useState<Tab>('book');
 
   const authored = mock.postsBy(person.handle);

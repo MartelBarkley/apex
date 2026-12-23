@@ -36,7 +36,7 @@ export default function Work() {
   const unpaidCount = mock.matchesFor(mock.me, true).length - mock.matchesFor(mock.me).length;
   const top = showAll ? matches : matches.slice(0, 6);
   const open = mock.applications.filter((a) => !a.closed);
-  const network = mock.gigs.filter((g) => mock.people[g.poster]?.kind === 'creative' && mock.workedWith(mock.me.handle).some((w) => w.person.handle === g.poster));
+  const network = mock.gigs.filter((g) => mock.people[g.poster]?.kind === 'person' && mock.workedWith(mock.me.handle).some((w) => w.person.handle === g.poster));
 
   const row = (g: (typeof mock.gigs)[number], i: number) => (
     <View key={g.id}>

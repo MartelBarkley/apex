@@ -16,7 +16,7 @@ type Resolve = (handle: string) => Person | undefined;
 /** A person's face in a circle; brands, agencies and APEX get a squircle logo. */
 export function PersonMark({ person, size = 36, available, tone }: { person?: Person; size?: number; available?: boolean; tone?: number }) {
   if (!person) return <Avatar name="" tone={tone ?? 0} size={size} />;
-  if (person.kind === 'creative' || person.kind === 'fan') {
+  if (person.kind === 'person') {
     return <Avatar name={person.name} tone={person.tone} size={size} photo={person.photo} available={available} />;
   }
   return <Logo name={person.name} tone={tone ?? person.tone} size={size} />;
@@ -200,7 +200,7 @@ export function GigRow({
       {shot?.photo ? (
         <View style={{ width: 60, height: 60 }}>
           <MediaPlaceholder tone={shot.tone} radius={radii.thumb} style={{ width: 56, height: 56 }} photo={shot.photo} photoWidth={56} aspect={1} />
-          <View style={{ position: 'absolute', end: 0, bottom: 0, borderRadius: poster?.kind === 'creative' || poster?.kind === 'fan' ? 999 : 24 * radii.squircle + 2, borderWidth: 2, borderColor: c.ink }}>
+          <View style={{ position: 'absolute', end: 0, bottom: 0, borderRadius: poster?.kind === 'person' ? 999 : 24 * radii.squircle + 2, borderWidth: 2, borderColor: c.ink }}>
             <PersonMark person={poster} tone={gig.logoTone} size={24} />
           </View>
         </View>

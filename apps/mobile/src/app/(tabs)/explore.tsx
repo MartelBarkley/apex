@@ -72,7 +72,7 @@ export default function Explore() {
   const { showAvail } = useSession();
   const [q, setQ] = useState('');
   const [scope, setScope] = useState<(typeof SCOPES)[number]>('All');
-  const people = Object.values(mock.people).filter((p) => p.kind === 'creative' && p.handle !== mock.me.handle && p.city === 'Miami');
+  const people = Object.values(mock.people).filter((p) => p.kind === 'person' && p.handle !== mock.me.handle && p.city === 'Miami');
   const event = mock.events[1];
 
   return (
@@ -147,7 +147,7 @@ function SearchResults({ q, scope }: { q: string; scope: Scope }) {
   const needle = q.trim().toLowerCase();
   const has = (...fields: (string | undefined)[]) => fields.some((f) => f?.toLowerCase().includes(needle));
   const everyone = Object.values(mock.people);
-  const people = everyone.filter((p) => (p.kind === 'creative' || p.kind === 'fan') && has(p.name, p.handle, p.city, ...p.roles));
+  const people = everyone.filter((p) => p.kind === 'person' && has(p.name, p.handle, p.city, ...p.roles));
   const brands = everyone.filter((p) => (p.kind === 'brand' || p.kind === 'agency') && has(p.name, p.handle, p.city, p.about));
   const looks = mock.posts.filter((p) => has(p.title, p.caption, p.city, ...p.tags, ...p.credits.map((c) => mock.findPerson(c.handle)?.name)));
   const castings = mock.gigs.filter((g) => !mock.isUnpaid(g) && has(g.title, g.lookingFor, g.city, mock.findPerson(g.poster)?.name, ...g.roles));

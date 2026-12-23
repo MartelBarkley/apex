@@ -35,7 +35,7 @@ const list: Person[] = [
   person({
     handle: 'amaowusu',
     name: 'Ama Owusu',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model', 'Makeup artist'],
     city: 'Miami',
     verified: true,
@@ -50,7 +50,7 @@ const list: Person[] = [
   person({
     handle: 'ineslaurent',
     name: 'Inès Laurent',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Photographer'],
     city: 'Miami',
     verified: true,
@@ -64,7 +64,7 @@ const list: Person[] = [
   person({
     handle: 'theomarchetti',
     name: 'Theo Marchetti',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Photographer'],
     city: 'Miami',
     verified: true,
@@ -77,7 +77,7 @@ const list: Person[] = [
   person({
     handle: 'rafadominguez',
     name: 'Rafa Dominguez',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Makeup artist'],
     city: 'Miami',
     availability: 'available',
@@ -89,7 +89,7 @@ const list: Person[] = [
   person({
     handle: 'junpark',
     name: 'Jun Park',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Stylist'],
     city: 'New York',
     availability: 'available',
@@ -101,7 +101,7 @@ const list: Person[] = [
   person({
     handle: 'kofimensah',
     name: 'Kofi Mensah',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Designer'],
     city: 'Accra',
     verified: true,
@@ -115,7 +115,7 @@ const list: Person[] = [
   person({
     handle: 'sadebello',
     name: 'Sade Bello',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Miami',
     availability: 'available',
@@ -129,7 +129,7 @@ const list: Person[] = [
   person({
     handle: 'margotvidal',
     name: 'Margot Vidal',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Miami',
     availability: 'not_now',
@@ -142,7 +142,7 @@ const list: Person[] = [
   person({
     handle: 'elenacosta',
     name: 'Elena Costa',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Miami',
     availability: 'available',
@@ -155,7 +155,7 @@ const list: Person[] = [
   person({
     handle: 'marcusreid',
     name: 'Marcus Reid',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'New York',
     availability: 'available',
@@ -168,7 +168,7 @@ const list: Person[] = [
   person({
     handle: 'yunaito',
     name: 'Yuna Ito',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Los Angeles',
     availability: 'open',
@@ -182,7 +182,7 @@ const list: Person[] = [
   person({
     handle: 'adaezeokafor',
     name: 'Adaeze Okafor',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Lagos',
     availability: 'available',
@@ -195,7 +195,7 @@ const list: Person[] = [
   person({
     handle: 'leilahaddad',
     name: 'Leila Haddad',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Makeup artist'],
     city: 'Miami',
     verified: true,
@@ -208,7 +208,7 @@ const list: Person[] = [
   person({
     handle: 'camillebrooks',
     name: 'Camille Brooks',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Hair'],
     city: 'Miami',
     availability: 'available',
@@ -220,7 +220,7 @@ const list: Person[] = [
   person({
     handle: 'dantecruz',
     name: 'Dante Cruz',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Videographer'],
     city: 'Miami',
     verified: true,
@@ -234,7 +234,7 @@ const list: Person[] = [
   person({
     handle: 'priyanair',
     name: 'Priya Nair',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Designer'],
     city: 'London',
     availability: 'not_now',
@@ -246,7 +246,7 @@ const list: Person[] = [
   person({
     handle: 'noahbennett',
     name: 'Noah Bennett',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Creative director'],
     city: 'New York',
     verified: true,
@@ -260,7 +260,7 @@ const list: Person[] = [
   person({
     handle: 'zaraahmed',
     name: 'Zara Ahmed',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Stylist'],
     city: 'Miami',
     availability: 'available',
@@ -272,7 +272,7 @@ const list: Person[] = [
   person({
     handle: 'tobiadeyemi',
     name: 'Tobi Adeyemi',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Photographer'],
     city: 'Lagos',
     verified: true,
@@ -285,7 +285,7 @@ const list: Person[] = [
   person({
     handle: 'lucasmoreau',
     name: 'Lucas Moreau',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Paris',
     availability: 'available',
@@ -298,7 +298,7 @@ const list: Person[] = [
   person({
     handle: 'kiaramendes',
     name: 'Kiara Mendes',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Miami',
     availability: 'available',
@@ -311,7 +311,7 @@ const list: Person[] = [
   person({
     handle: 'omarivance',
     name: 'Omari Vance',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Miami',
     availability: 'available',
@@ -323,7 +323,7 @@ const list: Person[] = [
   person({
     handle: 'jaylenbrooks',
     name: 'Jaylen Brooks',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model'],
     city: 'Atlanta',
     availability: 'open',
@@ -336,7 +336,7 @@ const list: Person[] = [
   person({
     handle: 'niaokoro',
     name: 'Nia Okoro',
-    kind: 'creative',
+    kind: 'person',
     roles: ['Model', 'Stylist'],
     city: 'Houston',
     availability: 'available',
@@ -357,13 +357,13 @@ const list: Person[] = [
   person({ handle: 'ninthstreet', name: 'Ninth Street Agency', kind: 'agency', roles: [], city: 'Miami', verified: true, about: 'Boutique agency. 40 models, Miami and Paris.' }),
   person({ handle: 'northcoast', name: 'North Coast Models', kind: 'agency', roles: [], city: 'Miami', verified: true, about: 'Runway and editorial models.' }),
 
-  person({ handle: 'mayajohnson', name: 'Maya Johnson', kind: 'fan', roles: [], city: 'Orlando', bio: 'Saving looks for my wedding and everything after.', photo: P.avMaya }),
+  person({ handle: 'mayajohnson', name: 'Maya Johnson', kind: 'person', roles: [], city: 'Orlando', bio: 'Saving looks for my wedding and everything after.', photo: P.avMaya }),
   { handle: 'apex', name: 'APEX', kind: 'apex', roles: [], city: 'Miami', verified: true, about: 'Runway shows, previews and the people behind them.', tone: 0 },
 ];
 
 /** Brands and agencies get a fixed logo tone so their squircles differ. */
 list.forEach((p, i) => {
-  if (p.kind !== 'creative' && p.kind !== 'fan') p.tone = (i * 3) % 10;
+  if (p.kind !== 'person') p.tone = (i * 3) % 10;
 });
 
 export const people: Record<string, Person> = Object.fromEntries(list.map((p) => [p.handle, p]));
@@ -1117,54 +1117,64 @@ export const threads: Thread[] = [
   {
     id: 't-casaferro',
     with: 'casaferro',
+    startedBy: 'them',
+    accepted: true,
     when: '2h',
     last: 'Can you do a fitting on the 10th at 11?',
     context: 'SS27 Lookbook · Shortlisted',
     unread: true,
     messages: [
-      { from: 'them', text: 'Hi Ama, thanks for applying. We loved the walk video.', when: 'Yesterday 4:12 PM' },
-      { from: 'me', text: 'Thank you! Happy to come in whenever suits.', when: 'Yesterday 4:30 PM' },
-      { from: 'them', text: 'Can you do a fitting on the 10th at 11?', when: '2h' },
+      { type: 'text', from: 'them', text: 'Hi Ama, thanks for applying. We loved the walk video.', when: 'Yesterday 4:12 PM' },
+      { type: 'text', from: 'me', text: 'Thank you! Happy to come in whenever suits.', when: 'Yesterday 4:30 PM' },
+      { type: 'text', from: 'them', text: 'Can you do a fitting on the 10th at 11?', when: '2h' },
     ],
   },
   {
     id: 't-ines',
     with: 'ineslaurent',
+    startedBy: 'them',
+    accepted: true,
     when: 'Yesterday',
     last: 'You: Sent the selects. The third frame is the one.',
     context: 'Worked with · 4 shoots',
     messages: [
-      { from: 'them', text: 'Contact sheets are up. Pick your three?', when: 'Mon 9:02 AM' },
-      { from: 'me', text: 'Sent the selects. The third frame is the one.', when: 'Yesterday' },
+      { type: 'text', from: 'them', text: 'Contact sheets are up. Pick your three?', when: 'Mon 9:02 AM' },
+      { type: 'text', from: 'me', text: 'Sent the selects. The third frame is the one.', when: 'Yesterday' },
     ],
   },
   {
     id: 't-kofi',
     with: 'kofimensah',
+    startedBy: 'them',
+    accepted: true,
     when: 'Tue',
     last: 'The yellow one is yours for the preview if you want it.',
     context: 'Worked with · 2 shows',
     unread: true,
     messages: [
-      { from: 'them', text: 'Back in Miami on the 3rd for the lookbook.', when: 'Tue 11:40 AM' },
-      { from: 'them', text: 'The yellow one is yours for the preview if you want it.', when: 'Tue 11:41 AM' },
+      { type: 'text', from: 'them', text: 'Back in Miami on the 3rd for the lookbook.', when: 'Tue 11:40 AM' },
+      { type: 'text', from: 'them', text: 'The yellow one is yours for the preview if you want it.', when: 'Tue 11:41 AM' },
     ],
   },
   {
     id: 't-rafa',
     with: 'rafadominguez',
+    startedBy: 'them',
+    accepted: true,
     when: 'Mon',
     last: 'Photo',
     context: 'Worked with · 3 shoots',
-    messages: [{ from: 'them', text: 'Photo', when: 'Mon' }],
+    messages: [{ type: 'text', from: 'them', text: 'Photo', when: 'Mon' }],
   },
   {
     id: 't-apex',
     with: 'apex',
+    startedBy: 'them',
+    accepted: true,
     when: '12 Dec',
     last: 'Your pass for 12 Feb is ready in Saved.',
     context: 'APEX Preview · Miami',
-    messages: [{ from: 'them', text: 'Your pass for 12 Feb is ready in Saved.', when: '12 Dec' }],
+    messages: [{ type: 'text', from: 'them', text: 'Your pass for 12 Feb is ready in Saved.', when: '12 Dec' }],
   },
 ];
 

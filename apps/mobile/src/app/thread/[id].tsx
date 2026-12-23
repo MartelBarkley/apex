@@ -45,7 +45,7 @@ export default function Thread() {
               {thread.context}
             </Text>
           </Pressable>
-          {[...thread.messages, ...sent.map((text) => ({ from: 'me' as const, text, when: 'Now' }))].map((m, i) => {
+          {[...thread.messages, ...sent.map((text) => ({ type: 'text' as const, from: 'me' as const, text, when: 'Now' }))].map((m, i) => {
             const mine = m.from === 'me';
             return (
               <View key={i} style={{ alignItems: mine ? 'flex-end' : 'flex-start' }}>
@@ -59,7 +59,7 @@ export default function Thread() {
                   }}
                 >
                   <Text variant="body" tone={mine ? 'onAccent' : 'text'}>
-                    {m.text}
+                    {m.type === 'text' ? m.text : null}
                   </Text>
                 </View>
                 <Text variant="caption" tone="ash" style={{ marginTop: 2 }}>

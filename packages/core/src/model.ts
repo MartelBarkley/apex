@@ -9,9 +9,33 @@ export type Role =
   | 'Designer'
   | 'Hair'
   | 'Videographer'
-  | 'Creative director';
+  | 'Creative director'
+  | 'Fabric and textiles'
+  | 'Trims and notions'
+  | 'Pattern maker'
+  | 'Sewing and production'
+  | 'Tailor'
+  | 'Printing and dyeing'
+  | 'Equipment rental'
+  | 'Studio space';
 
-export type AccountKind = 'creative' | 'brand' | 'agency' | 'fan' | 'apex';
+/** Makers and suppliers: the people who supply materials, make the clothes or rent the tools. */
+export const MAKER_ROLES: Role[] = [
+  'Fabric and textiles',
+  'Trims and notions',
+  'Pattern maker',
+  'Sewing and production',
+  'Tailor',
+  'Printing and dyeing',
+  'Equipment rental',
+  'Studio space',
+];
+
+/**
+ * Everyone has the same access. Line of work (roles) is a label for matching, not a permission.
+ * 'person' covers every individual, with or without roles; brand and agency describe an organisation.
+ */
+export type AccountKind = 'person' | 'brand' | 'agency' | 'apex';
 
 export type Availability = 'available' | 'open' | 'not_now';
 
@@ -36,6 +60,14 @@ export type Person = {
   cover?: Photo;
   /** Brands and agencies: what they make or who they represent. */
   about?: string;
+  /** Coarse location shown with distance. Never an exact address. */
+  neighbourhood?: string;
+  /** Designers and brands: a link to their own store. APEX does not sell clothes. */
+  shopUrl?: string;
+  /** Who sees the green Available dot. Default everyone. */
+  availAudience?: 'everyone' | 'verified' | 'nobody';
+  /** Who can start a new conversation. Default everyone. */
+  messagePolicy?: 'everyone' | 'following' | 'none';
 };
 
 export type CreditRole = 'Shot by' | 'Modeled by' | 'Makeup by' | 'Hair by' | 'Styled by' | 'Designed by';
@@ -126,7 +158,71 @@ export type BookingRequest = {
   foundVia: string;
 };
 
-export type Thread = { id: string; with: string; when: string; last: string; context: string; unread?: boolean; messages: { from: 'me' | 'them'; text: string; when: string }[] };
+export type ThreadMessage = { from: 'me' | 'them'; when: string } & (
+  | { type: 'text'; text: string }
+  | { type: 'booking'; requestId: string }
+  | { type: 'listing'; listingId: string }
+);
+
+export type Thread = {
+  id: string;
+  with: string;
+  when: string;
+  last: string;
+  context: string;
+  unread?: boolean;
+  /** Who sent the first message. Threads someone else started land in Requests until accepted. */
+  startedBy: 'me' | 'them';
+  accepted?: boolean;
+  /** Set when the thread started from "Message seller". */
+  listingId?: string;
+  messages: ThreadMessage[];
+};
+
+export type ListingCategory =
+  | 'Fabric'
+  | 'Deadstock'
+  | 'Leather'
+  | 'Yarn'
+  | 'Trims and notions'
+  | 'Patterns'
+  | 'Sewing machines'
+  | 'Dress forms'
+  | 'Pattern tables'
+  | 'Irons and steamers'
+  | 'Cameras'
+  | 'Lenses'
+  | 'Lighting'
+  | 'Backdrops'
+  | 'Studio space';
+
+export type PriceUnit = 'each' | 'yd' | 'm' | 'bolt' | 'lot' | 'hr' | 'day';
+
+/** Marketplace listing: anything creatives use, never clothing. Money changes hands outside APEX. */
+export type Listing = {
+  id: string;
+  kind: 'listing';
+  seller: string;
+  title: string;
+  category: ListingCategory;
+  condition?: 'New' | 'Like new' | 'Used';
+  price: { money: Money; unit: PriceUnit } | { free: true };
+  quantity?: string;
+  description: string;
+  pickup: boolean;
+  ships: boolean;
+  neighbourhood: string;
+  city: string;
+  photos: Media[];
+  status: 'active' | 'sold';
+  soldAt?: string;
+  postedAgo: string;
+  /** Reserved for the later paid seller tier and checkout. Unused now. */
+  tier?: string;
+  fee?: Money;
+};
+
+export type Recommendation = { id: string; from: string; to: string; text: string; status: 'pending' | 'shown' | 'hidden'; when: string };
 
 export type Notice = {
   id: string;
