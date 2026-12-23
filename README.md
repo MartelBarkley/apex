@@ -39,13 +39,14 @@ Flag names and presets live in `packages/core/src/flags.ts`. Settings (gear on y
 
 In Settings:
 
-- **View the app as** Creative, Verified brand or Fan, to feel the gating (Available dot, measurements, Request booking).
+- **View as** Ama in Miami, Jalen in Columbus, or Casa Ferro (a Miami brand). Everyone has the same access; "Creatives near you" follows the city of who you view as.
+- **Verified** on or off for whoever you view as. Verified accounts can post gigs; verified brands and agencies can also see measurements.
 - **Open posts full screen when I pause** turns the auto full screen on and off.
 - **Component catalog** shows every component in both surfaces.
 
 ## Checks
 
 ```
-cd apps/mobile
-npx tsc --noEmit
+npm run typecheck   # all workspaces
+npm test            # rules in packages/core (Vitest)
 ```
