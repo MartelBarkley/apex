@@ -31,6 +31,18 @@ type PersonInput = Omit<Person, 'tone'>;
 const person = (p: PersonInput): Person => ({ ...p, tone: p.photo ? toneOf(p.photo) : 0 });
 
 const list: Person[] = [
+
+  // Columbus, Ohio: the "in your own backyard" cast. Tone placeholders stand in for portraits.
+  ...([
+    { handle: 'jalenbrooks', name: 'Jalen Brooks', roles: ['Designer'], neighbourhood: 'Short North', verified: false, availability: 'open', bio: 'Menswear and tailoring from Columbus. Small runs, cut in Short North.', stats: { credits: 14, workedWith: 6, shows: 0, followers: '640' } },
+    { handle: 'doloresvance', name: 'Dolores Vance', roles: ['Fabric and textiles'], neighbourhood: 'German Village', bio: 'Wool, linen and silk by the yard. Mill ends and deadstock from Ohio and beyond. Open Saturdays.' },
+    { handle: 'keishahart', name: 'Keisha Hart', roles: ['Trims and notions'], neighbourhood: 'Italian Village', bio: 'Buttons, zips, bias tape and interfacing. If it holds a garment together, I have it.' },
+    { handle: 'owenpatel', name: 'Owen Patel', roles: ['Pattern maker'], neighbourhood: 'Clintonville', bio: 'Patterns and grading for small labels. Menswear blocks a speciality.' },
+    { handle: 'salromano', name: 'Sal Romano', roles: ['Tailor', 'Sewing and production'], neighbourhood: 'Olde Towne East', bio: 'Forty years at the bench. Alterations, samples and short production runs.' },
+    { handle: 'imanicole', name: 'Imani Cole', roles: ['Designer', 'Stylist'], neighbourhood: 'Franklinton', availability: 'available', bio: 'Womenswear and styling. Prints made in Columbus.' },
+    { handle: 'maralind', name: 'Mara Lind', roles: ['Photographer'], neighbourhood: 'Short North', verified: true, availability: 'available', bio: 'Fashion and portrait photographer. Shoots for Columbus labels and visiting brands.' },
+    { handle: 'ruthakande', name: 'Ruth Akande', roles: ['Studio space', 'Equipment rental'], neighbourhood: 'Franklinton', bio: 'Daylight studio with a cyc wall. Rent by the hour, lights included.' },
+  ] as Omit<Person, 'kind' | 'city' | 'tone'>[]).map((p, i): Person => ({ ...p, kind: 'person', city: 'Columbus', tone: (i * 7) % 10 })),
   // You, in the prototype: a model who also does makeup.
   person({
     handle: 'amaowusu',
@@ -375,6 +387,65 @@ export const me = people.amaowusu;
 const post = (p: Omit<Post, 'kind'>): Post => ({ kind: 'post', ...p });
 
 export const posts: Post[] = [
+
+  // Columbus
+  post({
+    id: 'cbus-overcoat',
+    author: 'jalenbrooks',
+    title: 'The overcoat, cut in Short North.',
+    caption: 'Wool from down the road, a pattern drafted twice, and one long Saturday.',
+    city: 'Columbus',
+    date: '12 Dec 2026',
+    media: [img(P.coat), img(P.camel)],
+    credits: [
+      { role: 'Designed by', handle: 'jalenbrooks' },
+      { role: 'Shot by', handle: 'maralind' },
+      { role: 'Styled by', handle: 'imanicole' },
+    ],
+    tags: ['Overcoat', 'Wool', 'Menswear'],
+  }),
+  post({
+    id: 'cbus-studio',
+    author: 'maralind',
+    title: 'Daylight in Franklinton.',
+    city: 'Columbus',
+    date: '05 Dec 2026',
+    media: [img(P.studio1), img(P.studio2)],
+    credits: [
+      { role: 'Shot by', handle: 'maralind' },
+      { role: 'Designed by', handle: 'jalenbrooks' },
+    ],
+    tags: ['Studio', 'Tailoring'],
+  }),
+  post({
+    id: 'cbus-prints',
+    author: 'imanicole',
+    title: 'Prints, made here.',
+    caption: 'Screen printed in Columbus, sewn two streets away.',
+    city: 'Columbus',
+    date: '28 Nov 2026',
+    media: [img(P.print5), img(P.print6)],
+    credits: [
+      { role: 'Designed by', handle: 'imanicole' },
+      { role: 'Shot by', handle: 'maralind' },
+    ],
+    tags: ['Prints', 'Womenswear'],
+  }),
+  post({
+    id: 'cbus-ama',
+    author: 'jalenbrooks',
+    title: 'Tailoring, on the road.',
+    caption: 'Ama in the sample jacket on her way through Ohio.',
+    city: 'Columbus',
+    date: '20 Nov 2026',
+    media: [img(P.suit2)],
+    credits: [
+      { role: 'Designed by', handle: 'jalenbrooks' },
+      { role: 'Modeled by', handle: 'amaowusu' },
+      { role: 'Shot by', handle: 'maralind' },
+    ],
+    tags: ['Tailoring', 'Jacket'],
+  }),
   post({
     id: 'after-dark',
     author: 'ineslaurent',
@@ -1048,6 +1119,17 @@ export const homeFeed: FeedItem[] = [
 /** People you follow, in the prototype. */
 export const following = ['ineslaurent', 'kofimensah', 'theomarchetti', 'leilahaddad', 'junpark', 'camillebrooks', 'zaraahmed', 'apex'];
 
+/** Who you can be in the prototype (Settings > View as). */
+export const PERSONAS = { miami: 'amaowusu', columbus: 'jalenbrooks', brand: 'casaferro' } as const;
+export type PersonaKey = keyof typeof PERSONAS;
+
+const followingByHandle: Record<string, string[]> = {
+  amaowusu: following,
+  jalenbrooks: ['maralind', 'imanicole', 'doloresvance', 'amaowusu', 'apex'],
+  casaferro: ['amaowusu', 'ineslaurent', 'apex'],
+};
+export const followingOf = (handle: string): string[] => followingByHandle[handle] ?? [];
+
 export const followingFeed: FeedItem[] = posts.filter((p) => following.includes(p.author));
 
 /* ------------------------------------------------------------------ Work */
@@ -1280,3 +1362,15 @@ export const workedWith = (handle: string) => {
     .map(([h, n]) => ({ person: people[h], shared: n }))
     .filter((x) => x.person);
 };
+
+/**
+ * Who a model has shared measurements with: posters of gigs they applied to (closed applications
+ * excluded until the open question in CLAUDE.md is answered) and senders of booking requests they accepted.
+ */
+export function measurementShares(modelHandle: string): { appliedTo: string[]; acceptedBookingsFrom: string[] } {
+  const appliedTo =
+    modelHandle === PERSONAS.miami
+      ? applications.filter((a) => !a.closed).map((a) => findGig(a.gigId)?.poster).filter((h): h is string => !!h)
+      : [];
+  return { appliedTo: [...new Set(appliedTo)], acceptedBookingsFrom: [] };
+}
