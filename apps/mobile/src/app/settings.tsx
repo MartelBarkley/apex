@@ -1,12 +1,12 @@
 import React from 'react';
 import { Pressable, ScrollView, Switch, View } from 'react-native';
 import { router } from 'expo-router';
-import { FLAG_NAMES } from '@apex/core';
+import { FLAG_NAMES, mock, type PersonaKey } from '@apex/core';
 import { Group, Hairline, Segmented, Text, space, useAppearance, useTheme } from '@apex/ui';
 import { NavBar } from '../components/chrome';
 import { Screen } from '../components/Screen';
 import { flags } from '../lib/flags';
-import { useSession, type ViewerKind } from '../lib/session';
+import { useSession } from '../lib/session';
 
 export default function Settings() {
   return (
@@ -41,7 +41,8 @@ function Row({ label, value, children, onPress }: { label: string; value?: strin
 function Body() {
   const { c } = useTheme();
   const { pref, setPref } = useAppearance();
-  const { viewer, setViewer, autoFullscreen, setAutoFullscreen } = useSession();
+  const { persona, setPersona, verified, setVerified, autoFullscreen, setAutoFullscreen } = useSession();
+  const first = (k: PersonaKey) => mock.people[mock.PERSONAS[k]].name.split(' ')[0];
   return (
     <ScrollView contentContainerStyle={{ padding: space.l, gap: space.xl, paddingBottom: space.xxxl }}>
       <View style={{ gap: space.s }}>
@@ -78,22 +79,36 @@ function Body() {
         <>
           <View style={{ gap: space.s }}>
             <Text variant="footnote" tone="ash">
-              Prototype: view the app as
+              Prototype: view as
             </Text>
-            <Segmented<ViewerKind>
-              label="View the app as"
-              value={viewer}
-              onChange={setViewer}
+            <Segmented<PersonaKey>
+              label="View as"
+              value={persona}
+              onChange={setPersona}
               options={[
-                { value: 'creative', label: 'Creative' },
-                { value: 'brand', label: 'Verified brand' },
-                { value: 'fan', label: 'Fan' },
+                { value: 'miami', label: `${first('miami')}, Miami` },
+                { value: 'columbus', label: `${first('columbus')}, Columbus` },
+                { value: 'brand', label: `${first('brand')} ${mock.people[mock.PERSONAS.brand].name.split(' ').slice(1).join(' ')}` },
               ]}
             />
             <Text variant="footnote" tone="ash">
-              Verified brands see the Available dot, measurements and Request booking. Creatives and fans don't.
+              Everyone has the same access. Near you follows the city of who you view as.
             </Text>
           </View>
+          <Group>
+            <Row label="Verified">
+              <Switch
+                value={verified}
+                onValueChange={setVerified}
+                accessibilityLabel="Verified"
+                trackColor={{ true: c.accent, false: c.raised }}
+                thumbColor="#FFFFFF"
+              />
+            </Row>
+          </Group>
+          <Text variant="footnote" tone="ash" style={{ marginTop: -space.l }}>
+            Verified accounts can post gigs. Verified brands and agencies can also see measurements.
+          </Text>
           <Group>
             <Row label="Component catalog" value="Open" onPress={() => router.push('/dev/catalog')} />
             <Hairline inset={space.l} />

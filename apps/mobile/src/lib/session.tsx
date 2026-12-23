@@ -1,20 +1,26 @@
 /**
- * Local app state for the prototype: who is looking (so gating can be felt), saves, and a toast.
+ * Local app state for the prototype: who is looking (persona plus a Verified switch, so the two
+ * protections can be felt), saves, and a toast.
  * Replaced by the API session and server state in later milestones.
  */
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
-import type { Person } from '@apex/core';
-
-export type ViewerKind = 'creative' | 'brand' | 'fan';
+import { canPostGigs as canPostGigsRule, canSeeMeasurements, mock, showAvailTo, type Person, type PersonaKey } from '@apex/core';
 
 type Session = {
-  viewer: ViewerKind;
-  setViewer: (v: ViewerKind) => void;
-  /** Available dot: default audience is verified brands (decision 8). */
+  persona: PersonaKey;
+  setPersona: (k: PersonaKey) => void;
+  /** Prototype switch: is the current persona verified? Resets to the persona's own value on switch. */
+  verified: boolean;
+  setVerified: (v: boolean) => void;
+  /** Who is looking. Replaces the fixed mock.me. */
+  me: Person;
+  following: string[];
+  /** Available dot, shown to the audience the person chose (default everyone). */
   showAvail: (p: Person) => boolean;
-  /** Measurements: verified brands and agencies only (decision 3). */
-  canSeeMeasurements: boolean;
-  canRequestBooking: boolean;
+  /** Measurements: the model, verified brands and agencies, and anyone the model shared with. */
+  canSeeMeasurementsOf: (p: Person) => boolean;
+  /** Posting gigs needs verification. */
+  canPostGigs: boolean;
   saved: Set<string>;
   toggleSave: (id: string) => boolean;
   autoFullscreen: boolean;
@@ -28,7 +34,12 @@ type Session = {
 const Ctx = createContext<Session | null>(null);
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
-  const [viewer, setViewer] = useState<ViewerKind>('creative');
+  const [persona, setPersonaState] = useState<PersonaKey>('miami');
+  const [verified, setVerified] = useState<boolean>(mock.people[mock.PERSONAS.miami].verified === true);
+  const setPersona = useCallback((k: PersonaKey) => {
+    setPersonaState(k);
+    setVerified(mock.people[mock.PERSONAS[k]].verified === true);
+  }, []);
   const [saved, setSaved] = useState<Set<string>>(new Set());
   const [autoFullscreen, setAutoFullscreen] = useState(true);
   const [passClaimed, setPassClaimed] = useState(false);
@@ -53,13 +64,18 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     return nowSaved;
   }, []);
 
-  const value = useMemo<Session>(
-    () => ({
-      viewer,
-      setViewer,
-      showAvail: (p) => viewer === 'brand' && p.availability === 'available',
-      canSeeMeasurements: viewer === 'brand',
-      canRequestBooking: viewer === 'brand',
+  const value = useMemo<Session>(() => {
+    const me: Person = { ...mock.people[mock.PERSONAS[persona]], verified };
+    return {
+      persona,
+      setPersona,
+      verified,
+      setVerified,
+      me,
+      following: mock.followingOf(me.handle),
+      showAvail: (p) => showAvailTo(me, p),
+      canSeeMeasurementsOf: (p) => canSeeMeasurements(me, p, mock.measurementShares(p.handle)),
+      canPostGigs: canPostGigsRule(me),
       saved,
       toggleSave,
       autoFullscreen,
@@ -68,9 +84,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       claimPass: () => setPassClaimed(true),
       toast,
       showToast,
-    }),
-    [viewer, saved, toggleSave, autoFullscreen, passClaimed, toast, showToast],
-  );
+    };
+  }, [persona, setPersona, verified, saved, toggleSave, autoFullscreen, passClaimed, toast, showToast]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

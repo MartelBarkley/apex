@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import type { Person, Post } from '@apex/core';
-import { formatHeight, mock } from '@apex/core';
+import { canRequestBooking, formatHeight, mock } from '@apex/core';
 import {
   AvailDot,
   Capsule,
@@ -29,7 +29,8 @@ type Tab = 'book' | 'credited' | 'worked' | 'shows' | 'gigs';
 export function ProfileView({ person, own }: { person: Person; own?: boolean }) {
   const { c } = useTheme();
   const { width } = useWindowDimensions();
-  const { showAvail, canSeeMeasurements, canRequestBooking, viewer } = useSession();
+  const { showAvail, canSeeMeasurementsOf, me } = useSession();
+  const canBook = !own && canRequestBooking(me, person);
   const isCreative = person.kind === 'person';
   const [tab, setTab] = useState<Tab>('book');
 
@@ -121,7 +122,7 @@ export function ProfileView({ person, own }: { person: Person; own?: boolean }) 
             <AvailDot />
             <Text variant="callout">Available for work</Text>
           </View>
-        ) : person.availableFrom && viewer === 'brand' ? (
+        ) : person.availableFrom && showAvail({ ...person, availability: 'available' }) ? (
           <Text variant="callout" tone="stone">
             Available from {person.availableFrom}
           </Text>
@@ -141,8 +142,8 @@ export function ProfileView({ person, own }: { person: Person; own?: boolean }) 
             </>
           ) : (
             <>
-              {canRequestBooking && isCreative ? <Capsule title="Request booking" kind="filled" style={{ flex: 1 }} /> : null}
-              <Capsule title="Follow" kind={canRequestBooking && isCreative ? 'tint' : 'filled'} style={canRequestBooking && isCreative ? undefined : { flex: 1 }} />
+              {canBook ? <Capsule title="Request booking" kind="filled" style={{ flex: 1 }} /> : null}
+              <Capsule title="Follow" kind={canBook ? 'tint' : 'filled'} style={canBook ? undefined : { flex: 1 }} />
             </>
           )}
         </View>
@@ -176,7 +177,7 @@ export function ProfileView({ person, own }: { person: Person; own?: boolean }) 
       ) : null}
 
       {m ? (
-        own || canSeeMeasurements ? (
+        own || canSeeMeasurementsOf(person) ? (
           <Group style={{ marginHorizontal: space.l, padding: space.l, marginBottom: space.l }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: space.m }}>
               <Text variant="headline">Measurements</Text>
@@ -258,7 +259,7 @@ export function ProfileView({ person, own }: { person: Person; own?: boolean }) 
               <View key={p.handle}>
                 {i > 0 ? <Hairline inset={60} /> : null}
                 <Pressable
-                  onPress={() => router.push(p.handle === mock.me.handle ? '/profile' : `/person/${p.handle}`)}
+                  onPress={() => router.push(p.handle === me.handle ? '/profile' : `/person/${p.handle}`)}
                   accessibilityRole="link"
                   style={{ flexDirection: 'row', alignItems: 'center', gap: space.m, paddingVertical: space.s, minHeight: 56 }}
                 >

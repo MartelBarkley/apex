@@ -18,7 +18,7 @@ const EVENT_ID = 'miami-preview-2027';
  * PROTOTYPE: the QR code is a drawn stand-in and nothing is sent anywhere yet (milestone M3).
  */
 export default function Pass() {
-  const { passClaimed, claimPass } = useSession();
+  const { passClaimed, claimPass, me } = useSession();
   const insets = useSafeAreaInsets();
   const event = mock.findEvent(EVENT_ID)!;
   const [name, setName] = useState('');
@@ -31,7 +31,7 @@ export default function Pass() {
       <ScrollView contentContainerStyle={{ padding: space.l, paddingBottom: insets.bottom + space.xxl, gap: space.xl }}>
         {!anyTabOn ? <Wordmark size={22} /> : null}
         {passClaimed ? (
-          <PassCard name={name || mock.me.name} />
+          <PassCard name={name || me.name} />
         ) : (
           <>
             <MediaPlaceholder tone={event.tone} aspect={4 / 5} radius={radii.card} photo={event.photo} photoWidth={360}>

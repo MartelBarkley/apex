@@ -7,14 +7,16 @@ import { IconButton, Text, space } from '@apex/ui';
 import { ChartBar, Gear } from '../../components/icons';
 import { ProfileView } from '../../components/ProfileView';
 import { Screen } from '../../components/Screen';
+import { useSession } from '../../lib/session';
 
 export default function Profile() {
   const insets = useSafeAreaInsets();
+  const { me } = useSession();
   return (
     <Screen kind="media">
       <View style={{ paddingTop: insets.top, height: insets.top + 52, flexDirection: 'row', alignItems: 'center', paddingStart: space.l, paddingEnd: space.xs }}>
         <Text variant="headline" style={{ flex: 1 }}>
-          @{mock.me.handle}
+          @{me.handle}
         </Text>
         <IconButton label="Insights">
           <ChartBar size={24} color="#F5F5F7" />
@@ -24,7 +26,7 @@ export default function Profile() {
         </IconButton>
       </View>
       <ScrollView>
-        <ProfileView person={mock.me} own />
+        <ProfileView person={me} own />
       </ScrollView>
     </Screen>
   );

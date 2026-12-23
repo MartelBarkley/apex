@@ -380,8 +380,6 @@ list.forEach((p, i) => {
 
 export const people: Record<string, Person> = Object.fromEntries(list.map((p) => [p.handle, p]));
 
-export const me = people.amaowusu;
-
 /* ------------------------------------------------------------------ Posts */
 
 const post = (p: Omit<Post, 'kind'>): Post => ({ kind: 'post', ...p });

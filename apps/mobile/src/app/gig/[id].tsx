@@ -185,8 +185,8 @@ function ApplySheet({
   const insets = useSafeAreaInsets();
   const [picked, setPicked] = useState<number[]>([0, 1, 2]);
   const [done, setDone] = useState(false);
-  const me = mock.me;
-  const m = me.measurements!;
+  const { me } = useSession();
+  const m = me.measurements;
   const myImages = mock.posts
     .filter((p) => p.credits.some((cr) => cr.handle === me.handle && cr.role === 'Modeled by'))
     .flatMap((p) => p.media)
@@ -230,11 +230,13 @@ function ApplySheet({
               <Group style={{ padding: space.l, gap: 2 }}>
                 <Text variant="headline">{me.name}</Text>
                 <Text variant="footnote" tone="stone">
-                  Model, Miami · {me.agency}
+                  {me.roles[0] ?? 'Applicant'}, {me.city}{me.agency ? ` · ${me.agency}` : ''}
                 </Text>
-                <Text variant="footnote" tone="ash">
-                  {formatHeight(m.heightCm)}, {m.bustIn}-{m.waistIn}-{m.hipsIn}, shoe {m.shoeUs}
-                </Text>
+                {m ? (
+                  <Text variant="footnote" tone="ash">
+                    {formatHeight(m.heightCm)}, {m.bustIn}-{m.waistIn}-{m.hipsIn}, shoe {m.shoeUs}
+                  </Text>
+                ) : null}
               </Group>
               <View style={{ gap: space.s }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>

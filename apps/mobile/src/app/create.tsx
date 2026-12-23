@@ -17,9 +17,8 @@ export default function Create() {
 
 function Body() {
   const { c } = useTheme();
-  const { viewer } = useSession();
-  // Verified brands, agencies, APEX and any verified creative can post gigs (Dec 17 answer).
-  const canPostGigs = viewer === 'brand' || viewer === 'creative';
+  // Any verified account can post gigs, paid or unpaid (design doc, 2026-12-22).
+  const { canPostGigs } = useSession();
   const options = [
     { title: 'Post', body: 'Photos or a video up to 60 seconds, with credits.' },
     ...(canPostGigs

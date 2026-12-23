@@ -14,7 +14,7 @@ export default function PostDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const post = mock.findPost(id);
   const { width } = useWindowDimensions();
-  const { saved, toggleSave, showToast, showAvail } = useSession();
+  const { saved, toggleSave, showToast, showAvail, me } = useSession();
 
   if (!post) {
     return (
@@ -56,7 +56,7 @@ export default function PostDetail() {
             </Text>
           ) : null}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.m, marginVertical: space.s }}>
-            <Pressable onPress={() => router.push(post.author === mock.me.handle ? '/profile' : `/person/${post.author}`)} accessibilityRole="link" style={{ flexDirection: 'row', alignItems: 'center', gap: space.m, flex: 1 }}>
+            <Pressable onPress={() => router.push(post.author === me.handle ? '/profile' : `/person/${post.author}`)} accessibilityRole="link" style={{ flexDirection: 'row', alignItems: 'center', gap: space.m, flex: 1 }}>
               <PersonMark person={author} size={40} />
               <View style={{ flex: 1 }}>
                 <Text variant="headline">{author?.name}</Text>

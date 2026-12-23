@@ -30,13 +30,13 @@ export default function Work() {
   const [seg, setSeg] = useState<Seg>('for-you');
   const [showUnpaid, setShowUnpaid] = useState(false);
   const [showAll, setShowAll] = useState(false);
-  const { saved } = useSession();
+  const { saved, me } = useSession();
   const savedGigs = mock.gigs.filter((g) => saved.has(g.id));
-  const matches = mock.matchesFor(mock.me, showUnpaid);
-  const unpaidCount = mock.matchesFor(mock.me, true).length - mock.matchesFor(mock.me).length;
+  const matches = mock.matchesFor(me, showUnpaid);
+  const unpaidCount = mock.matchesFor(me, true).length - mock.matchesFor(me).length;
   const top = showAll ? matches : matches.slice(0, 6);
   const open = mock.applications.filter((a) => !a.closed);
-  const network = mock.gigs.filter((g) => mock.people[g.poster]?.kind === 'person' && mock.workedWith(mock.me.handle).some((w) => w.person.handle === g.poster));
+  const network = mock.gigs.filter((g) => mock.people[g.poster]?.kind === 'person' && mock.workedWith(me.handle).some((w) => w.person.handle === g.poster));
 
   const row = (g: (typeof mock.gigs)[number], i: number) => (
     <View key={g.id}>

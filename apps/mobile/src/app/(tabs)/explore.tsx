@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
-import { mock } from '@apex/core';
+import { formatDistance, kmBetween, mock, peopleNear, placeOfPerson } from '@apex/core';
 import { AvailDot, Caption, Chip, GigRow, Hairline, MediaPlaceholder, PersonMark, SectionHeader, StateView, Text, radii, space, useTheme } from '@apex/ui';
 import { TopBar } from '../../components/chrome';
 import { Camera, MagnifyingGlass } from '../../components/icons';
@@ -69,10 +69,12 @@ function Masonry({ width }: { width: number }) {
 
 export default function Explore() {
   const { width } = useWindowDimensions();
-  const { showAvail } = useSession();
+  const { showAvail, me } = useSession();
   const [q, setQ] = useState('');
   const [scope, setScope] = useState<(typeof SCOPES)[number]>('All');
-  const people = Object.values(mock.people).filter((p) => p.kind === 'person' && p.handle !== mock.me.handle && p.city === 'Miami');
+  // Near you: the viewer's own city, nearest first. Never a fallback city.
+  const people = peopleNear(me, Object.values(mock.people)).filter((p) => p.kind === 'person' && p.roles.length > 0);
+  const region = placeOfPerson(me)?.region ?? 'us';
   const event = mock.events[1];
 
   return (
@@ -111,7 +113,12 @@ export default function Explore() {
 
         {q ? null : (
           <>
-        <SectionHeader title="Creatives near you" action="See all" />
+        <SectionHeader title="Creatives near you" action={people.length ? 'See all' : undefined} />
+        {people.length === 0 ? (
+          <View style={{ paddingHorizontal: space.l, paddingBottom: space.xl }}>
+            <StateView title="No one near you yet." body="As creatives in your city join, they show up here." />
+          </View>
+        ) : null}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.l, paddingHorizontal: space.l, paddingBottom: space.xl }}>
           {people.map((p) => (
             <Pressable key={p.handle} onPress={() => router.push(`/person/${p.handle}`)} style={{ width: 96, gap: space.xs }} accessibilityRole="link">
@@ -122,8 +129,11 @@ export default function Explore() {
                 </Text>
                 {showAvail(p) ? <AvailDot size={6} /> : null}
               </View>
-              <Text variant="footnote" tone="ash">
+              <Text variant="footnote" tone="ash" numberOfLines={1}>
                 {p.roles[0]}
+              </Text>
+              <Text variant="caption" tone="ash" numberOfLines={1}>
+                {me.neighbourhood && p.neighbourhood ? formatDistance(kmBetween(me, p), region) : p.city}
               </Text>
             </Pressable>
           ))}
@@ -143,7 +153,7 @@ type Scope = (typeof SCOPES)[number];
 /** Plain text match over the sample data. The real search adds visual similarity and ranking. */
 function SearchResults({ q, scope }: { q: string; scope: Scope }) {
   const { width } = useWindowDimensions();
-  const { showAvail } = useSession();
+  const { showAvail, me } = useSession();
   const needle = q.trim().toLowerCase();
   const has = (...fields: (string | undefined)[]) => fields.some((f) => f?.toLowerCase().includes(needle));
   const everyone = Object.values(mock.people);
@@ -160,7 +170,7 @@ function SearchResults({ q, scope }: { q: string; scope: Scope }) {
 
   const PersonRow = ({ p }: { p: (typeof everyone)[number] }) => (
     <Pressable
-      onPress={() => router.push(p.handle === mock.me.handle ? '/profile' : `/person/${p.handle}`)}
+      onPress={() => router.push(p.handle === me.handle ? '/profile' : `/person/${p.handle}`)}
       accessibilityRole="link"
       style={{ flexDirection: 'row', alignItems: 'center', gap: space.m, paddingVertical: space.s, minHeight: 56 }}
     >
