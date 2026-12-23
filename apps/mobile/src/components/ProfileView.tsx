@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import type { Person, Post } from '@apex/core';
-import { canRequestBooking, formatHeight, mock } from '@apex/core';
+import { canApply, canRequestBooking, formatHeight, mock } from '@apex/core';
 import {
   AvailDot,
   Capsule,
@@ -24,6 +24,11 @@ import { Play, SealCheck } from './icons';
 import { useSession } from '../lib/session';
 
 type Tab = 'book' | 'credited' | 'worked' | 'shows' | 'gigs';
+
+const availabilityLabel = (p: Person) =>
+  p.availability === 'available' ? 'Available now' : p.availability === 'open' ? (p.availableFrom ? `Open from ${p.availableFrom}` : 'Open to offers') : 'Not taking work';
+const audienceLabel = (p: Person) =>
+  ({ everyone: 'Everyone sees it', verified: 'Verified accounts see it', nobody: 'Only you see it' })[p.availAudience ?? 'everyone'];
 
 /** A profile is a book, not a bio. Leads with proof: credits, Worked with, APEX shows. */
 export function ProfileView({ person, own }: { person: Person; own?: boolean }) {
@@ -104,16 +109,17 @@ export function ProfileView({ person, own }: { person: Person; own?: boolean }) 
           </View>
         </View>
 
-        {own ? (
+        {own && isCreative ? (
           <Pressable
             accessibilityRole="button"
+            accessibilityLabel={`Availability, ${availabilityLabel(person)}, ${audienceLabel(person)}`}
             style={{ flexDirection: 'row', alignItems: 'center', gap: space.s, backgroundColor: c.surface, padding: space.m, borderRadius: radii.tile, marginTop: space.xs }}
           >
-            <AvailDot />
+            {person.availability === 'available' ? <AvailDot /> : null}
             <View style={{ flex: 1 }}>
               <Text variant="callout">Availability</Text>
               <Text variant="footnote" tone="ash">
-                Available now · Verified brands see it
+                {availabilityLabel(person)} · {audienceLabel(person)}
               </Text>
             </View>
           </Pressable>
@@ -218,7 +224,7 @@ export function ProfileView({ person, own }: { person: Person; own?: boolean }) 
           {theirGigs.map((g, i) => (
             <View key={g.id}>
               {i > 0 ? <Hairline inset={68} /> : null}
-              <GigRow gig={g} poster={person} onPress={() => router.push(`/gig/${g.id}`)} onApply={() => router.push(`/gig/${g.id}?apply=1`)} />
+              <GigRow gig={g} poster={person} status={mock.gigStatusFor(g, me.handle)} onPress={() => router.push(`/gig/${g.id}`)} onApply={canApply(me, g.poster) ? () => router.push(`/gig/${g.id}?apply=1`) : undefined} />
             </View>
           ))}
         </View>
@@ -290,7 +296,7 @@ export function ProfileView({ person, own }: { person: Person; own?: boolean }) 
               {theirGigs.map((g, i) => (
                 <View key={g.id}>
                   {i > 0 ? <Hairline inset={68} /> : null}
-                  <GigRow gig={g} poster={person} onPress={() => router.push(`/gig/${g.id}`)} onApply={() => router.push(`/gig/${g.id}?apply=1`)} />
+                  <GigRow gig={g} poster={person} status={mock.gigStatusFor(g, me.handle)} onPress={() => router.push(`/gig/${g.id}`)} onApply={canApply(me, g.poster) ? () => router.push(`/gig/${g.id}?apply=1`) : undefined} />
                 </View>
               ))}
             </View>

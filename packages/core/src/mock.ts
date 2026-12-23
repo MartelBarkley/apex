@@ -1128,26 +1128,31 @@ const followingByHandle: Record<string, string[]> = {
 };
 export const followingOf = (handle: string): string[] => followingByHandle[handle] ?? [];
 
-export const followingFeed: FeedItem[] = posts.filter((p) => following.includes(p.author));
+/** Home's Following tab for this viewer. */
+export const followingFeedOf = (handle: string): FeedItem[] => posts.filter((p) => followingOf(handle).includes(p.author));
+
 
 /* ------------------------------------------------------------------ Work */
 
 export const applications: Application[] = [
-  { gigId: 'ss27-lookbook', applied: '15 Dec', step: 2, note: 'Shortlisted. Casa Ferro asked about a fitting on 10 Jan.' },
-  { gigId: 'beauty-story', applied: '12 Dec', step: 1, note: 'Viewed by Ninth Street Agency.' },
-  { gigId: 'paris-runway', applied: '16 Dec', step: 0 },
-  { gigId: 'resort-catalogue', applied: '02 Dec', step: 3, closed: 'Not this time. Position filled, 14 Dec.' },
+  { gigId: 'ss27-lookbook', applicant: 'amaowusu', applied: '15 Dec', step: 2, note: 'Shortlisted. Casa Ferro asked about a fitting on 10 Jan.' },
+  { gigId: 'beauty-story', applicant: 'amaowusu', applied: '12 Dec', step: 1, note: 'Viewed by Ninth Street Agency.' },
+  { gigId: 'paris-runway', applicant: 'amaowusu', applied: '16 Dec', step: 0 },
+  { gigId: 'resort-catalogue', applicant: 'amaowusu', applied: '02 Dec', step: 3, closed: 'Not this time. Position filled, 14 Dec.' },
 ];
 
-/** Mark the gigs you've applied to, so every list shows Applied. */
-for (const a of applications) {
-  const g = gigs.find((x) => x.id === a.gigId);
-  if (g) g.status = a.closed ? 'closed' : 'applied';
+export const applicationsOf = (handle: string) => applications.filter((a) => a.applicant === handle);
+
+/** Applied, closed or open, for this viewer. Every list shows Applied from here. */
+export function gigStatusFor(g: Gig, handle: string): 'open' | 'applied' | 'closed' {
+  const a = applications.find((x) => x.gigId === g.id && x.applicant === handle);
+  return a ? (a.closed ? 'closed' : 'applied') : 'open';
 }
 
 export const bookings: Booking[] = [
   {
     id: 'coastal-issue',
+    talent: 'amaowusu',
     title: 'Coastal issue, editorial',
     with: 'ineslaurent',
     dates: 'Wed 06 Jan 2027',
@@ -1157,6 +1162,7 @@ export const bookings: Booking[] = [
   },
   {
     id: 'luz-backstage',
+    talent: 'amaowusu',
     title: 'Luz Beauty launch, makeup',
     with: 'luzbeauty',
     dates: 'Sat 23 Jan 2027',
@@ -1165,6 +1171,8 @@ export const bookings: Booking[] = [
     callTime: 'Call time 4:00 PM',
   },
 ];
+
+export const bookingsOf = (handle: string) => bookings.filter((b) => b.talent === handle);
 
 export const bookingRequests: BookingRequest[] = [
   {
@@ -1367,8 +1375,6 @@ export const workedWith = (handle: string) => {
  */
 export function measurementShares(modelHandle: string): { appliedTo: string[]; acceptedBookingsFrom: string[] } {
   const appliedTo =
-    modelHandle === PERSONAS.miami
-      ? applications.filter((a) => !a.closed).map((a) => findGig(a.gigId)?.poster).filter((h): h is string => !!h)
-      : [];
+    applicationsOf(modelHandle).filter((a) => !a.closed).map((a) => findGig(a.gigId)?.poster).filter((h): h is string => !!h);
   return { appliedTo: [...new Set(appliedTo)], acceptedBookingsFrom: [] };
 }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, Switch, View } from 'react-native';
 import { router } from 'expo-router';
-import { mock } from '@apex/core';
+import { canApply, mock } from '@apex/core';
 import {
   Capsule,
   Card,
@@ -35,13 +35,21 @@ export default function Work() {
   const matches = mock.matchesFor(me, showUnpaid);
   const unpaidCount = mock.matchesFor(me, true).length - mock.matchesFor(me).length;
   const top = showAll ? matches : matches.slice(0, 6);
-  const open = mock.applications.filter((a) => !a.closed);
+  const mine = mock.applicationsOf(me.handle);
+  const open = mine.filter((a) => !a.closed);
+  const booked = mock.bookingsOf(me.handle);
   const network = mock.gigs.filter((g) => mock.people[g.poster]?.kind === 'person' && mock.workedWith(me.handle).some((w) => w.person.handle === g.poster));
 
   const row = (g: (typeof mock.gigs)[number], i: number) => (
     <View key={g.id}>
       {i > 0 ? <Hairline inset={68} /> : null}
-      <GigRow gig={g} poster={mock.findPerson(g.poster)} onPress={() => router.push(`/gig/${g.id}`)} onApply={() => router.push(`/gig/${g.id}?apply=1`)} />
+      <GigRow
+        gig={g}
+        poster={mock.findPerson(g.poster)}
+        status={mock.gigStatusFor(g, me.handle)}
+        onPress={() => router.push(`/gig/${g.id}`)}
+        onApply={canApply(me, g.poster) ? () => router.push(`/gig/${g.id}?apply=1`) : undefined}
+      />
     </View>
   );
 
@@ -66,7 +74,7 @@ export default function Work() {
           <>
             <Card style={{ marginHorizontal: space.l, marginBottom: space.xl, flexDirection: 'row', alignItems: 'center', borderRadius: 14 }}>
               <Text variant="callout" style={{ flex: 1 }}>
-                Model and makeup artist in Miami, available now
+                {me.roles.length ? `${me.roles.join(' and ')} in ${me.city}` : `Gigs in ${me.city}`}
               </Text>
               <Pressable accessibilityRole="button" hitSlop={12}>
                 <Text variant="callout" tone="accent">
@@ -74,8 +82,24 @@ export default function Work() {
                 </Text>
               </Pressable>
             </Card>
-            <SectionHeader title="Top matches" action={showAll ? 'Show fewer' : `See all ${matches.length}`} onAction={() => setShowAll((v) => !v)} />
+            {mock.gigsBy(me.handle).length ? (
+              <>
+                <SectionHeader title="Your gigs" />
+                <View style={{ paddingHorizontal: space.l, marginBottom: space.xl }}>{mock.gigsBy(me.handle).map(row)}</View>
+              </>
+            ) : null}
+            <SectionHeader
+              title="Top matches"
+              action={matches.length > 6 ? (showAll ? 'Show fewer' : `See all ${matches.length}`) : undefined}
+              onAction={() => setShowAll((v) => !v)}
+            />
             <View style={{ paddingHorizontal: space.l }}>
+              {matches.length === 0 ? (
+                <StateView
+                  title="No matches yet."
+                  body={me.roles.length ? 'New gigs for your line of work show here.' : 'Add your line of work to your profile to get matched to gigs.'}
+                />
+              ) : null}
               {top.map(row)}
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: space.m, minHeight: 48 }}>
                 <View style={{ flex: 1 }}>
@@ -135,7 +159,8 @@ export default function Work() {
 
         {seg === 'applied' ? (
           <View style={{ paddingHorizontal: space.l, gap: space.l }}>
-            {mock.applications.map((a) => {
+            {mine.length === 0 ? <StateView title="Nothing applied yet." body="Gigs you apply to show here, with where each one stands." /> : null}
+            {mine.map((a) => {
               const g = mock.findGig(a.gigId);
               if (!g) return null;
               const poster = mock.findPerson(g.poster);
@@ -175,9 +200,9 @@ export default function Work() {
         ) : null}
 
         {seg === 'booked' ? (
-          mock.bookings.length ? (
+          booked.length ? (
             <View style={{ paddingHorizontal: space.l, gap: space.l }}>
-              {mock.bookings.map((b) => {
+              {booked.map((b) => {
                 const who = mock.findPerson(b.with);
                 return (
                   <Group key={b.id} style={{ padding: space.l, gap: space.m }}>

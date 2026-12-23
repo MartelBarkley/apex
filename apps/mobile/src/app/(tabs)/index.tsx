@@ -121,7 +121,8 @@ export default function Home() {
   const dwell = useAutoFullscreen();
   const scrollY = useRef(new Animated.Value(0)).current;
   const list = useRef<FlatList>(null);
-  const data = tab === 'for-you' ? mock.homeFeed : mock.followingFeed;
+  const { me } = useSession();
+  const data = tab === 'for-you' ? mock.homeFeed : mock.followingFeedOf(me.handle);
 
   return (
     <Screen kind="media">

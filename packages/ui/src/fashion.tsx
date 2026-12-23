@@ -176,14 +176,17 @@ export function GigRow({
   onPress,
   onApply,
   trailing,
+  status = 'open',
 }: {
   gig: Gig;
   poster?: Person;
+  /** This viewer's state for the gig. */
+  status?: 'open' | 'applied' | 'closed';
   onPress: () => void;
   onApply?: () => void;
   trailing?: React.ReactNode;
 }) {
-  const applied = gig.status === 'applied' || gig.status === 'closed';
+  const applied = status !== 'open';
   const { c } = useTheme();
   const shot = gig.moodboard[0];
   // The row and the Apply capsule are siblings, never nested buttons.

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
-import { formatDistance, kmBetween, mock, peopleNear, placeOfPerson } from '@apex/core';
+import { canApply, formatDistance, kmBetween, mock, peopleNear, placeOfPerson } from '@apex/core';
 import { AvailDot, Caption, Chip, GigRow, Hairline, MediaPlaceholder, PersonMark, SectionHeader, StateView, Text, radii, space, useTheme } from '@apex/ui';
 import { TopBar } from '../../components/chrome';
 import { Camera, MagnifyingGlass } from '../../components/icons';
@@ -226,7 +226,7 @@ function SearchResults({ q, scope }: { q: string; scope: Scope }) {
           {castings.map((g, i) => (
             <View key={g.id}>
               {i > 0 ? <Hairline inset={68} /> : null}
-              <GigRow gig={g} poster={mock.findPerson(g.poster)} onPress={() => router.push(`/gig/${g.id}`)} onApply={() => router.push(`/gig/${g.id}?apply=1`)} />
+              <GigRow gig={g} poster={mock.findPerson(g.poster)} status={mock.gigStatusFor(g, me.handle)} onPress={() => router.push(`/gig/${g.id}`)} onApply={canApply(me, g.poster) ? () => router.push(`/gig/${g.id}?apply=1`) : undefined} />
             </View>
           ))}
         </View>

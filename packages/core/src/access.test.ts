@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { canPostGigs, canRequestBooking, canSeeMeasurements, showAvailTo } from './access';
+import { canApply, canPostGigs, canRequestBooking, canSeeMeasurements, showAvailTo } from './access';
 import type { Person } from './model';
 
 const mk = (handle: string, extra: Partial<Person> = {}): Person => ({ handle, name: handle, kind: 'person', roles: [], city: 'Miami', tone: 0, ...extra });
@@ -43,4 +43,9 @@ describe('canRequestBooking', () => {
   test('not a brand', () => expect(canRequestBooking(mk('v'), mk('b', { kind: 'brand', roles: ['Designer'] }))).toBe(false));
   test('not someone with no line of work', () => expect(canRequestBooking(mk('v'), mk('f'))).toBe(false));
   test('anyone can request a person with a line of work', () => expect(canRequestBooking(mk('v'), model)).toBe(true));
+});
+
+describe('canApply', () => {
+  test('the poster cannot apply to their own gig', () => expect(canApply(mk('casaferro', { kind: 'brand' }), 'casaferro')).toBe(false));
+  test('anyone else can', () => expect(canApply(mk('v'), 'casaferro')).toBe(true));
 });

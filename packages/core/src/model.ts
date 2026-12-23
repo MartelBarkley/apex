@@ -137,6 +137,8 @@ export type Board = { id: string; name: string; count: number; shared: boolean; 
 
 export type Application = {
   gigId: string;
+  /** Who applied. Applied state is per viewer, never stored on the gig. */
+  applicant: string;
   applied: string;
   /** Index into Sent, Viewed, Shortlisted, Decision. */
   step: number;
@@ -144,7 +146,7 @@ export type Application = {
   closed?: string;
 };
 
-export type Booking = { id: string; title: string; with: string; dates: string; rate: string; place: string; callTime: string };
+export type Booking = { id: string; title: string; /** Who is booked. */ talent: string; with: string; dates: string; rate: string; place: string; callTime: string };
 
 export type BookingRequest = {
   id: string;

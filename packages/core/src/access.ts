@@ -29,6 +29,11 @@ export function showAvailTo(viewer: Person, person: Person): boolean {
   return false;
 }
 
+/** Anyone can apply to a gig except the person or brand who posted it. */
+export function canApply(viewer: Person, poster: string): boolean {
+  return viewer.handle !== poster;
+}
+
 /** Anyone can send a booking request to an individual with a line of work, except to themself. */
 export function canRequestBooking(viewer: Person, target: Person): boolean {
   return viewer.handle !== target.handle && target.kind === 'person' && target.roles.length > 0;

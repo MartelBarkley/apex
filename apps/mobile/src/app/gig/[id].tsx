@@ -3,7 +3,7 @@ import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
-import { formatHeight, formatMoney, formatPay, mock } from '@apex/core';
+import { canApply, formatHeight, formatMoney, formatPay, mock } from '@apex/core';
 import {
   Capsule,
   Caption,
@@ -29,9 +29,10 @@ export default function GigDetail() {
   const { id, apply } = useLocalSearchParams<{ id: string; apply?: string }>();
   const gig = mock.findGig(id);
   const { c } = useTheme('text');
-  const { saved, toggleSave, showToast } = useSession();
-  const alreadyApplied = gig?.status === 'applied' || gig?.status === 'closed';
-  const [sheet, setSheet] = useState(apply === '1' && !alreadyApplied);
+  const { saved, toggleSave, showToast, me } = useSession();
+  const alreadyApplied = gig ? mock.gigStatusFor(gig, me.handle) !== 'open' : false;
+  const ownGig = gig ? !canApply(me, gig.poster) : false;
+  const [sheet, setSheet] = useState(apply === '1' && !alreadyApplied && !ownGig);
   const [sent, setSent] = useState(alreadyApplied);
   if (!gig) return null;
   const poster = mock.findPerson(gig.poster);
@@ -59,7 +60,11 @@ export default function GigDetail() {
               {gig.lookingFor}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.m, marginTop: space.s }}>
-              <Capsule title={sent ? 'Applied' : 'Apply'} kind="filled" size="small" disabled={sent} onPress={() => setSheet(true)} />
+              {ownGig ? (
+                <Capsule title="View applicants" kind="tint" size="small" onPress={() => showToast('Applicants come later in the prototype')} />
+              ) : (
+                <Capsule title={sent ? 'Applied' : 'Apply'} kind="filled" size="small" disabled={sent} onPress={() => setSheet(true)} />
+              )}
               <Text variant="footnote" tone="ash">
                 Closes {gig.applyBy.replace(' 2026', '').replace(' 2027', '')}
               </Text>
@@ -183,14 +188,18 @@ function ApplySheet({
 }) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
-  const [picked, setPicked] = useState<number[]>([0, 1, 2]);
   const [done, setDone] = useState(false);
   const { me } = useSession();
   const m = me.measurements;
+  const isModel = me.roles.includes('Model');
+  // Models pick from looks they modeled; everyone else from any work they're credited on.
   const myImages = mock.posts
-    .filter((p) => p.credits.some((cr) => cr.handle === me.handle && cr.role === 'Modeled by'))
+    .filter((p) => p.credits.some((cr) => cr.handle === me.handle && (!isModel || cr.role === 'Modeled by')))
     .flatMap((p) => p.media)
     .slice(0, 6);
+  // Ask for 3 when there are 3; never more than the person has.
+  const need = Math.min(3, myImages.length);
+  const [picked, setPicked] = useState<number[]>(() => myImages.slice(0, need).map((_, i) => i));
 
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
@@ -242,7 +251,7 @@ function ApplySheet({
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                   <Text variant="headline">Choose 3 to 6 images</Text>
                   <Text variant="callout" tone="ash">
-                    {picked.length} of 6
+                    {picked.length} of {myImages.length}
                   </Text>
                 </View>
                 <Text variant="footnote" tone="ash">
@@ -274,6 +283,7 @@ function ApplySheet({
                   })}
                 </View>
               </View>
+              {isModel ? (
               <Group style={{ padding: space.l, flexDirection: 'row', alignItems: 'center', gap: space.m }}>
                 <MediaPlaceholder tone={3} photo={me.cover} photoWidth={48} aspect={3 / 4} radius={radii.thumb} style={{ width: 48, height: 64 }} />
                 <View style={{ flex: 1 }}>
@@ -287,13 +297,14 @@ function ApplySheet({
                   Replace
                 </Text>
               </Group>
+              ) : null}
             </ScrollView>
             <View style={{ padding: space.l }}>
               <Capsule
                 title="Send application"
                 kind="filled"
                 size="large"
-                disabled={picked.length < 3}
+                disabled={picked.length < need}
                 onPress={() => {
                   setDone(true);
                   onSent();

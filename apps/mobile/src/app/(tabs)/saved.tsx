@@ -15,7 +15,7 @@ const SAVED_PEOPLE = ['ineslaurent', 'leilahaddad', 'kofimensah', 'camillebrooks
 /** Saves are the success measure. One tap to save; boards are optional and can be themed. */
 export default function Saved() {
   const { width } = useWindowDimensions();
-  const { saved } = useSession();
+  const { saved, me } = useSession();
   const [seg, setSeg] = useState<Seg>('looks');
   const savedPosts = mock.posts.filter((p) => saved.has(p.id));
   const savedGigs = mock.gigs.filter((g) => saved.has(g.id));
@@ -82,7 +82,7 @@ export default function Saved() {
           savedGigs.length ? (
             <View style={{ paddingHorizontal: space.l }}>
               {savedGigs.map((g) => (
-                <GigRow key={g.id} gig={g} poster={mock.findPerson(g.poster)} onPress={() => router.push(`/gig/${g.id}`)} />
+                <GigRow key={g.id} gig={g} poster={mock.findPerson(g.poster)} status={mock.gigStatusFor(g, me.handle)} onPress={() => router.push(`/gig/${g.id}`)} />
               ))}
             </View>
           ) : (
